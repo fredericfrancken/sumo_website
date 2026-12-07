@@ -1,0 +1,161 @@
+---
+import Basis from "../../layouts/Basis.astro";
+import { getCollection } from "astro:content";
+import { ui, langPaths, label } from "../../i18n/ui";
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const { lang } = Astro.params as { lang: "nl" | "fr" | "en" };
+const t = ui[lang];
+const team = (await getCollection("team")).sort((a, b) => a.data.order - b.data.order);
+---
+<Basis lang={lang}>
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <h1>{t.hero.title}</h1>
+    <p class="lead">{t.hero.lead}</p>
+    <p class="fullname">SUMO · Suspended Matter and Seabed Monitoring and Modelling</p>
+  </div>
+  <svg class="profile" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label={t.svg.aria}>
+  <g id="particles" fill="#d9c49b"></g>
+  <path d="M0 205 C200 195 330 215 520 205 S900 190 1200 208 V260 H0Z" fill="#7a6247"/>
+  <path d="M0 232 C250 224 420 240 640 232 S1000 224 1200 236 V260 H0Z" fill="#d9c49b"/>
+  <g class="mbes">
+    <path d="M330 26 L170 203 L490 207 Z" fill="#f2efe6" opacity="0.10"/>
+    <path d="M330 26 L170 203 M330 26 L250 208 M330 26 L330 211 M330 26 L410 210 M330 26 L490 207" stroke="#f2efe6" stroke-width="1" opacity="0.35" fill="none"/>
+    <path d="M170 203 Q330 214 490 207" stroke="#b4572b" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M296 18 H364 L356 28 H304 Z" fill="#f2efe6"/>
+    <path d="M322 18 V8 H338 V18" fill="#f2efe6"/>
+  </g>
+  <g stroke="#f2efe6" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M840 208 L860 120 M900 208 L880 120 M870 208 L870 110"/>
+    <path d="M850 150 H890 M846 175 H894"/>
+  </g>
+  <circle cx="870" cy="106" r="6" fill="#b4572b"/>
+  <text x="905" y="116">{t.svg.tripod}</text>
+  <text x="378" y="22">{t.svg.survey}</text>
+  <text x="30" y="40">{t.svg.clear}</text>
+  <text x="30" y="188">{t.svg.turbid}</text>
+  <text x="30" y="250" style="fill:#3a2c1a">{t.svg.bed}</text>
+  <text x="500" y="196" style="fill:#f2efe6">{t.svg.map}</text>
+</svg>
+</div>
+
+<section id="onderzoek">
+  <div class="wrap two">
+    <div>
+      <h2>{t.research.title}</h2>
+      {t.research.paras.map((p) => <p>{p}</p>)}
+    </div>
+    <div class="sizes" aria-label={t.research.sizesAria}>
+      <div class="mud"><strong>&lt; 63 µm</strong><span>{t.research.mud}</span></div>
+      <div class="sand"><strong>&gt; 63 µm</strong><span>{t.research.sand}</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="metingen">
+  <div class="wrap">
+    <h2>{t.measurements.title}</h2>
+    <p set:html={t.measurements.intro} />
+    <dl class="tools">
+      {t.measurements.tools.map((x) => (
+        <div><dt>{x.name}</dt><dd set:html={x.text} /></div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<section id="bodem">
+  <div class="wrap two">
+    <div>
+      <h2>{t.seabed.title}</h2>
+      {t.seabed.paras.map((p) => <p>{p}</p>)}
+    </div>
+    <div>
+      <h3>{t.seabed.useTitle}</h3>
+      <ul class="next">
+        {t.seabed.uses.map((u) => <li>{u}</li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <figure class="kaart">
+      <img src="/photos/thorntonbank-mbes-uitsnede.jpg" width="1145" height="358" loading="lazy" alt={t.seabed.imgAlt}>
+      <div class="legend">
+        <div class="legend-bar" role="img" aria-label={t.seabed.legendAria}></div>
+        <ol class="legend-ticks" aria-hidden="true">
+          {t.seabed.ticks.map((x) => <li>{x}</li>)}
+        </ol>
+        <span class="legend-title" set:html={t.seabed.legendTitle} />
+      </div>
+      <figcaption set:html={t.seabed.caption} />
+    </figure>
+  </div>
+</section>
+
+<section id="modellen">
+  <div class="wrap">
+    <h2>{t.models.title}</h2>
+    <p>{t.models.intro}</p>
+    <div class="models">
+      {t.models.list.map((m) => (
+        <article class={m.sand ? "model sand" : "model"}>
+          <code>{m.code}</code>
+          <h3>{m.title}</h3>
+          {m.paras.map((p) => <p>{p}</p>)}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2>{t.teamTitle}</h2>
+    <ul class="team">
+      {team.map((p) => (
+        <li class={p.data.tag === "Teamleader" ? "lead-member" : undefined}>
+          {p.data.photo
+            ? <img class="ava" src={p.data.photo} alt="" width="104" height="104" loading="lazy" />
+            : <span class="ava" aria-hidden="true">{p.data.initials}</span>}
+          <div>
+            <b><a class="cardlink" href={`/${lang}/team/${p.id}/`}>{p.data.name}</a></b>
+            {p.data.role && <small>{label(t.roles, p.data.role)}</small>}
+            {p.data.tag && <span class="tag">{label(t.tags, p.data.tag)}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section id="toekomst">
+  <div class="wrap">
+    <h2>{t.future.title}</h2>
+    <ul class="next">
+      {t.future.items.map((i) => <li>{i}</li>)}
+    </ul>
+  </div>
+</section>
+</main>
+</Basis>
+<script>
+
+
+(function(){
+  var g=document.getElementById('particles'),ns='http://www.w3.org/2000/svg',s=7;
+  function r(){s=(s*9301+49297)%233280;return s/233280}
+  for(var i=0;i<420;i++){
+    var d=Math.pow(r(),0.6), y=20+d*185, c=document.createElementNS(ns,'circle');
+    c.setAttribute('cx',(r()*1200).toFixed(1));
+    c.setAttribute('cy',y.toFixed(1));
+    c.setAttribute('r',(0.8+r()*1.8*(0.4+d)).toFixed(2));
+    c.setAttribute('opacity',(0.12+d*0.6).toFixed(2));
+    g.appendChild(c);
+  }
+})();
+</script>

@@ -1,0 +1,169 @@
+---
+import Basis from "../layouts/Basis.astro";
+import { getCollection } from "astro:content";
+const team = (await getCollection("team")).sort((a, b) => a.data.order - b.data.order);
+---
+<Basis>
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <h1>Welkom bij SUMO</h1>
+    <p class="lead">Wij meten en modelleren hoe sediment zich verplaatst in de Noordzee en we karteren en characteriseren de bodem om het beheer van onze kustwateren op feiten te baseren.</p>
+    <p class="fullname">SUMO · Suspended Matter and Seabed Monitoring and Modelling</p>
+  </div>
+  <svg class="profile" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Schematische dwarsdoorsnede van de zee: een schip met multibeam echosounder tast de zeebodem af, slibdeeltjes in het water nemen toe richting de bodem en een tripode meet op de zeebodem">
+  <g id="particles" fill="#d9c49b"></g>
+  <path d="M0 205 C200 195 330 215 520 205 S900 190 1200 208 V260 H0Z" fill="#7a6247"/>
+  <path d="M0 232 C250 224 420 240 640 232 S1000 224 1200 236 V260 H0Z" fill="#d9c49b"/>
+  <g class="mbes">
+    <path d="M330 26 L170 203 L490 207 Z" fill="#f2efe6" opacity="0.10"/>
+    <path d="M330 26 L170 203 M330 26 L250 208 M330 26 L330 211 M330 26 L410 210 M330 26 L490 207" stroke="#f2efe6" stroke-width="1" opacity="0.35" fill="none"/>
+    <path d="M170 203 Q330 214 490 207" stroke="#b4572b" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M296 18 H364 L356 28 H304 Z" fill="#f2efe6"/>
+    <path d="M322 18 V8 H338 V18" fill="#f2efe6"/>
+  </g>
+  <g stroke="#f2efe6" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M840 208 L860 120 M900 208 L880 120 M870 208 L870 110"/>
+    <path d="M850 150 H890 M846 175 H894"/>
+  </g>
+  <circle cx="870" cy="106" r="6" fill="#b4572b"/>
+  <text x="905" y="116">tripode met sensoren</text>
+  <text x="378" y="22">survey met multibeam echosounder (MBES)</text>
+  <text x="30" y="40">helder water</text>
+  <text x="30" y="188">troebel water met slib</text>
+  <text x="30" y="250" style="fill:#3a2c1a">zand en slib op de zeebodem</text>
+  <text x="500" y="196" style="fill:#f2efe6">kaart van de zeebodem</text>
+</svg>
+</div>
+
+<section id="onderzoek">
+  <div class="wrap two">
+    <div>
+      <h2>Hoe verplaatst sediment zich?</h2>
+      <p>Op de zeebodem ligt zand en slib. Stromingen en golven verplaatsen beide, maar op een andere manier. Zand rolt vooral over de bodem. Slib wordt opgewerveld, reist mee met het water en zakt weer neer als de stroming afneemt.</p>
+      <p>Kleine slibdeeltjes kunnen aan elkaar kleven en grote vlokken vormen. Hoe groot die vlokken worden, hangt af van stroming, turbulentie en de hoeveelheid biologisch materiaal in het water.</p>
+      <p>Die kennis gebruiken we onder meer om het storten van baggermateriaal beter te beheren.</p>
+    </div>
+    <div class="sizes" aria-label="Korrelgroottes">
+      <div class="mud"><strong>&lt; 63 µm</strong><span>Slib en klei. Cohesief: de deeltjes kleven aan elkaar en reizen in de waterkolom.</span></div>
+      <div class="sand"><strong>&gt; 63 µm</strong><span>Zand (tot 2 mm) en grind (vanaf 2 mm). Niet-cohesief: rolt over de bodem.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="metingen">
+  <div class="wrap">
+    <h2>Metingen op zee</h2>
+    <p>Metingen vormen de eerste pijler van ons onderzoek. We varen uit met het onderzoeksschip RV <em>Belgica</em> en plaatsen instrumenten op de zeebodem.</p>
+    <dl class="tools">
+      <div><dt>ADCP</dt><dd>Een Acoustic Doppler Current Profiler meet het volledige stromingsprofiel in de waterkolom. Hij zit ingebouwd in de <em>Belgica</em> of ligt op de bodem.</dd></div>
+      <div><dt>Tripode</dt><dd>Een groot metalen frame op de zeebodem met instrumenten die langdurig meten: CTD (zout, temperatuur en diepte), optische troebelheidssensoren, een elektromagnetische stroommeter en een kleine ADCP.</dd></div>
+      <div><dt>LISST</dt><dd>Schat sedimentdeeltjes en de grootte van slibvlokken in het water. Daaruit berekenen we de valsnelheid van de vlokken.</dd></div>
+      <div><dt>Niskin-flessen</dt><dd>Waterstalen vanop de <em>Belgica</em> worden gefilterd. Zo kennen we de echte sedimentconcentratie en ijken we de troebelheidsmetingen.</dd></div>
+      <div><dt>Van Veen-grijper</dt><dd>Neemt een hap uit de zeebodem. In het labo bepalen we welke sedimenten er liggen, de korrelgrootte en het organisch materiaal.</dd></div>
+      <div></div>
+      <div><dt>Multibeam echosounder (MBES)</dt><dd>Meet met vele geluidsbundels tegelijk de waterdiepte en de weerkaatsing van de zeebodem. Daaruit maken we reliëfkaarten en karakteriseren we het bodemtype.</dd></div>
+<div><dt>Satellietbeelden</dt><dd>In samenwerking met het REMSEM-team schatten we het materiaal in suspensie aan het wateroppervlak.</dd></div>
+    </dl>
+  </div>
+</section>
+<section id="bodem">
+  <div class="wrap two">
+    <div>
+      <h2>De zeebodem in kaart</h2>
+      <p>Naast zand en slib in beweging onderzoeken we de zeebodem zelf. Met een multibeam echosounder (MBES) meten we vanop het schip met een waaier van geluidsbundels de diepte onder een brede strook.</p>
+      <p>Zo ontstaat een gedetailleerd reliëf van de bodem (bathymetrie). De weerkaatsing van het geluid vertelt bovendien iets over de aard van de bodem, bijvoorbeeld of die uit zand, slib of grof materiaal bestaat.</p>
+      <p>In juni en juli 2026 brachten we een deel van de Thorntonbank in kaart met de EM2040 aan boord van de RV Belgica.</p>
+    </div>
+    <div>
+      <h3>Waarvoor gebruiken we dit?</h3>
+      <ul class="next">
+        <li>Zandbanken en hun beweging in de tijd volgen</li>
+        <li>De bodem karakteriseren: welk sediment ligt waar?</li>
+        <li>Invoer en controle voor onze zand- en slibmodellen</li>
+      </ul>
+    </div>
+  </div><div class="wrap">
+    <figure class="kaart">
+      <img src="/photos/thorntonbank-mbes-uitsnede.jpg" width="1145" height="358" loading="lazy"
+     alt="Gekleurd reliëfbeeld van de zeebodem op de Thorntonbank: zandduinen verschijnen als golvende ribbels, van blauw (dieper) naar geel (ondieper).">
+     <div class="legend">
+  <div class="legend-bar" role="img" aria-label="Kleurschaal van de diepte in meter ten opzichte van MLLWS: rood is ongeveer 12,5 meter, blauw ongeveer 27,5 meter"></div>
+  <ol class="legend-ticks" aria-hidden="true">
+    <li>−12,5</li><li>−15</li><li>−17,5</li><li>−20</li><li>−22,5</li><li>−25</li><li>−27,5</li>
+  </ol>
+  <span class="legend-title">Diepte (m) t.o.v. <abbr title="Mean Lower Low Water Spring">MLLWS</abbr></span>
+</div>
+      <figcaption>Bathymetrie van de Thorntonbank, gemeten met de EM2040 multibeam echosounder (MBES) aan boord van RV <em>Belgica</em> op 23–24 juni en 27–28 juli 2026.</figcaption>
+    </figure>
+  </div>
+</section>
+<section id="modellen">
+  <div class="wrap">
+    <h2>Numerieke modellen</h2>
+    <p>Computermodellen beschrijven het gedrag van de zee. We gebruiken ze voor voorspellingen en om het effect van beheersacties te beoordelen.</p>
+    <div class="models">
+      <article class="model">
+        <code>mu-STM</code>
+        <h3>Slibtransportmodel</h3>
+        <p>Een Lagrangiaans advectie-diffusiemodel: het volgt hoeveelheden slib doorheen het modelrooster, met erosie en depositie.</p>
+        <p>We gebruiken het om gestort baggerspecie te volgen, een slibbalans voor het Belgisch deel van de Noordzee op te stellen en de aangroei van de zandbank bij Heist te modelleren.</p>
+      </article>
+      <article class="model sand">
+        <code>mu-SEDIM</code>
+        <h3>Zandtransportmodel</h3>
+        <p>Berekent in elk roosterpunt het lokale transport uit stroming en golven. Komt er meer zand binnen dan buiten, dan treedt depositie op. Anders volgt erosie.</p>
+        <p>We passen het toe op zandbanken, bij windmolenparken op zee en bij het effect van grootschalige zandextractie.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2>Team</h2>
+    <ul class="team">
+      {team.map((p) => (
+        <li class={p.data.tag === "Teamleader" ? "lead-member" : undefined}>
+          {p.data.photo
+            ? <img class="ava" src={p.data.photo} alt="" width="104" height="104" loading="lazy" />
+            : <span class="ava" aria-hidden="true">{p.data.initials}</span>}
+          <div>
+            <b><a class="cardlink" href={`/team/${p.id}/`}>{p.data.name}</a></b>
+            {p.data.role && <small>{p.data.role}</small>}
+            {p.data.tag && <span class="tag">{p.data.tag}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section id="toekomst">
+  <div class="wrap">
+    <h2>Waar we naartoe werken</h2>
+    <ul class="next">
+      <li>Een model dat zand én slib samen modelleert, inclusief hun onderlinge interactie.</li>
+      <li>Een model voor de grootte van slibvlokken in het water en hun valsnelheid.</li>
+      <li>Satellietbeelden gebruiken om de informatie over slib in het water te verbeteren.</li>
+      <li>Operationele beheersinstrumenten voor voorspellingen van zand- en slibtransport, bijvoorbeeld om optimale stortlocaties of zandwinningszones te bepalen bij de heersende weersomstandigheden.</li>
+    </ul>
+  </div>
+</section>
+</main>
+</Basis>
+<script>
+
+(function(){
+  var g=document.getElementById('particles'),ns='http://www.w3.org/2000/svg',s=7;
+  function r(){s=(s*9301+49297)%233280;return s/233280}
+  for(var i=0;i<420;i++){
+    var d=Math.pow(r(),0.6), y=20+d*185, c=document.createElementNS(ns,'circle');
+    c.setAttribute('cx',(r()*1200).toFixed(1));
+    c.setAttribute('cy',y.toFixed(1));
+    c.setAttribute('r',(0.8+r()*1.8*(0.4+d)).toFixed(2));
+    c.setAttribute('opacity',(0.12+d*0.6).toFixed(2));
+    g.appendChild(c);
+  }
+})();
+</script>

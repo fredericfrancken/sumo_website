@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from "astro:content";
+import Basis from "../../../layouts/Basis.astro";
+import { ui, languages, label } from "../../../i18n/ui";
+
+export async function getStaticPaths() {
+  const team = await getCollection("team");
+  const pubs = await getCollection("publicaties");
+  return languages.flatMap((lang) =>
+    team.map((entry) => ({
+      params: { lang, id: entry.id },
+      props: {
+        entry,
+        pubs: pubs.filter((p) => p.data.members?.includes(entry.id)).sort((a, b) => b.data.year - a.data.year),
+      },
+    }))
+  );
+}
+
+const { lang } = Astro.params as { lang: "nl" | "fr" | "en" };
+const t = ui[lang];
+const { entry, pubs } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const hasBio = Boolean(entry.body && entry.body.trim());
+---
+<Basis lang={lang} title={`${d.name} – SUMO`}>
+  <main class="wrap page">
+    <p><a href={`/${lang}/#team`}>{t.pages.back}</a></p>
+    <div class="person">
+      {d.photo
+        ? <img class="portrait" src={d.photo} alt={d.name} width="240" height="240" />
+        : <span class="portrait ava" aria-hidden="true">{d.initials}</span>}
+      <div>
+        <h1>{d.name}</h1>
+        {d.role && <p class="role">{label(t.roles, d.role)}</p>}
+        {d.tag && <span class="tag">{label(t.tags, d.tag)}</span>}
+        <ul class="contact">
+          {d.email && <li><a href={`mailto:${d.email}`}>{d.email}</a></li>}
+          {d.orcid && <li><a href={`https://orcid.org/${d.orcid}`}>ORCID {d.orcid}</a></li>}
+        </ul>
+      </div>
+    </div>
+    <div class="bio">
+      {hasBio && t.pages.bioNotice && <p class="notice">{t.pages.bioNotice}</p>}
+      <Content />
+    </div>
+    {pubs.length > 0 && (
+      <>
+        <h2>{t.pages.publications}</h2>
+        <ul class="pubs">
+          {pubs.map((p) => (
+            <li>
+              <b>{p.data.title}</b> ({p.data.year})<br />
+              {p.data.authors}{p.data.journal && <>. <em>{p.data.journal}</em></>}
+              {p.data.doi && <> · <a href={`https://doi.org/${p.data.doi}`}>DOI</a></>}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </main>
+</Basis>

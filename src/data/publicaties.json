@@ -1,0 +1,85 @@
+[
+  {
+    "id": "ff-schelde-dunes",
+    "title": "Factors influencing subaqueous dunes in the Scheldt Estuary",
+    "authors": "Francken, F., Wartel, S., Parker, R., Tavernier, E.",
+    "year": 2004,
+    "journal": "Geo-Marine Letters, 24(1), 14-21",
+    "doi": "10.1007/s00367-003-0154-x",
+    "members": [
+      "frederic-francken"
+    ]
+  },
+  {
+    "id": "dvde-ff-model-zandbank",
+    "title": "Modellenstudie van de ontwikkeling van de zandbank te Heist",
+    "authors": "Van den Eynde, D., Francken, F., Lauwaert, B.",
+    "year": 2007,
+    "journal": "De Zandbank te Heist, een boeiend fenomeen - Seminarie Vrijdag 19 oktober 2007",
+    "members": ["dries-van-den-eynde", "frederic-francken"]
+  },
+  {
+    "id": "momo_2010-01",
+    "title": "Monitoring en modellering van het cohesieve sedimenttransport en evaluatie van de effecten op het mariene ecosysteem ten gevolge van bagger- en stortoperatie (MOMO): activiteitsrapport (1 januari 2010 - 30 juni 2010)",
+    "year": 2010,
+    "authors": "Fettweis, M., Nechad, B., Van den Eynde, D., Francken, F., Van Lancker, V.",
+    "journal": "Report",
+    "members":["michael-fettweis","dries-van-den-eynde",
+    "frederic-francken","vera-van-lancker"]
+  },
+  {
+    "id":"vliz-symposium",
+    "title": "CHANGES IN THE MARINE ENVIRONMENT:THE BELGIAN PART OF THE NORTH SEA REVISITED",
+    "year": 2009,
+    "authors": "Van Lancker, V., Du Four, I., Degraer, S., Fettweis, M., Francken, F., Van den Eynde, D., Monbaliu, J., Ullman, A., Toormaén, E., Verwaest, T., Janssens, J., Vinckx, M., Houziaux, J.-S.",
+    "journal": "Abstract. Symposium 10 Years VLIZ, 27/11/2009, Oostende",
+    "members":["michael-fettweis","dries-van-den-eynde",
+    "frederic-francken","vera-van-lancker"]
+  },
+  {
+    "id": "MF-margeo",
+    "title":"Suspended particulate matter dynamics and aggregate sizes in a high turbidity area",
+    "year": 2006,
+    "authors": "Fettweis, M., Francken, F., Pison, V., Van den Eynde, D.",
+    "journal":"Marine Geology, 235(1), 63-74",
+    "doi": "10.1016/j.margeo.2006.10.005",
+    "members":["michael-fettweis","frederic-francken","dries-van-den-eynde"]
+  },
+  {
+    "id": "BN_seawifs",
+    "title": "Seasonal variability of suspended particulate matter observed from SeaWiFS images near the Belgian coast",
+    "year": 2007,
+    "authors": "Van den Eynde, D., Nechad, B., Fettweis, M., Francken, F.",
+    "journal": "Proceedings in Marine Science",
+    "doi": "10.1016/S1568-2692(07)80019-2",
+    "members":["dries-van-den-eynde", "michael-fettweis","frederic-francken"]
+  },
+{
+  "id": "FF_paardenmarkt",
+  "title": "A Case Study in Modeling Dispersion of Yperite and CLARK I and II from Munitions at Paardenmarkt, Belgium",
+  "year": 2009,
+  "authors": "Francken, F., Hafez, A.M.",
+  "journal":"Marine Technology Society Journal",
+  "doi": "10.4031/MTSJ.43.4.3",
+  "members": ["frederic-francken"]
+},
+{
+  "id": "MF_marpol",
+  "title": "Monitoring the effects of disposal of fine sediments from maintenance dredging on suspended particulate matter concentration in the Belgian nearshore area (southern North Sea)",
+  "year": 2011,
+  "authors": "Fettweis, M., Baeye, M., Francken, F., Lauwaert, B., Van den Eynde, D., Van Lancker, V., Martens, C., Michielsen, T.",
+  "journal": "Marine Pollution Bulletin, 62(2), 258-69",
+  "doi": "10.1016/j.marpolbul.2010.11.002",
+  "members": ["michael-fettweis","matthias-baeye", "frederic-francken", "dries-van-den-eynde",
+"vera-van-lancker"]
+},
+{
+  "id": "GMG-MBES",
+  "title": "Insights into the Short-Term Tidal Variability of Multibeam Backscatter from Field Experiments on Different Seafloor Types",
+  "year": 2019,
+  "authors": "Montreale-Gavazzi, G., Roche, M., Degrendele, K., Lurton, X., Terseleer, N., Baeye, M., Francken, F., Van Lancker, V.",
+  "journal": "Geosciences, 9(1), 34",
+  "doi": "10.3390/geosciences9010034",
+  "members": ["matthias-baeye", "frederic-francken", "vera-van-lancker"]
+}
+]

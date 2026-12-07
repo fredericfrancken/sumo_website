@@ -1,0 +1,54 @@
+---
+import { getCollection, render } from "astro:content";
+import Basis from "../../layouts/Basis.astro";
+
+export async function getStaticPaths() {
+  const team = await getCollection("team");
+  const pubs = await getCollection("publicaties");
+  return team.map((entry) => ({
+    params: { id: entry.id },
+    props: {
+      entry,
+      pubs: pubs.filter((p) => p.data.members?.includes(entry.id)).sort((a, b) => b.data.year - a.data.year),
+    },
+  }));
+}
+
+const { entry, pubs } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Basis title={`${d.name} – SUMO`}>
+  <main class="wrap page">
+    <p><a href="/#team">← Terug naar het team</a></p>
+    <div class="person">
+      {d.photo
+        ? <img class="portrait" src={d.photo} alt={d.name} width="240" height="240" />
+        : <span class="portrait ava" aria-hidden="true">{d.initials}</span>}
+      <div>
+        <h1>{d.name}</h1>
+        {d.role && <p class="role">{d.role}</p>}
+        {d.tag && <span class="tag">{d.tag}</span>}
+        <ul class="contact">
+          {d.email && <li><a href={`mailto:${d.email}`}>{d.email}</a></li>}
+          {d.orcid && <li><a href={`https://orcid.org/${d.orcid}`}>ORCID {d.orcid}</a></li>}
+        </ul>
+      </div>
+    </div>
+    <div class="bio"><Content /></div>
+    {pubs.length > 0 && (
+      <>
+        <h2>Publicaties</h2>
+        <ul class="pubs">
+          {pubs.map((p) => (
+            <li>
+              <b>{p.data.title}</b> ({p.data.year})<br />
+              {p.data.authors}{p.data.journal && <>. <em>{p.data.journal}</em></>}
+              {p.data.doi && <> · <a href={`https://doi.org/${p.data.doi}`}>DOI</a></>}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </main>
+</Basis>

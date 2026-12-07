@@ -1,0 +1,57 @@
+---
+import "@fontsource-variable/rubik";
+import "@fontsource-variable/public-sans";
+import "../styles/global.css";
+import { ui, languages, langNames, type Lang } from "../i18n/ui";
+
+const { lang = "nl", title } = Astro.props as { lang?: Lang; title?: string };
+const t = ui[lang];
+const pageTitle = title ?? t.siteTitle;
+const path = Astro.url.pathname;
+const swap = (l: string) => path.replace(/^\/(nl|fr|en)(?=\/|$)/, `/${l}`);
+const base = `/${lang}`;
+---
+<!DOCTYPE html>
+<html lang={lang}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{pageTitle}</title>
+{languages.map((l) => <link rel="alternate" hreflang={l} href={swap(l)} />)}
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href={`${base}/`}>SUMO<small>{t.brandSub}</small></a>
+    <nav aria-label={t.menuLabel}>
+      <ul>
+        <li><a href={`${base}/#onderzoek`}>{t.nav.research}</a></li>
+        <li><a href={`${base}/#metingen`}>{t.nav.measurements}</a></li>
+        <li><a href={`${base}/#bodem`}>{t.nav.seabed}</a></li>
+        <li><a href={`${base}/#modellen`}>{t.nav.models}</a></li>
+        <li><a href={`${base}/#team`}>{t.nav.team}</a></li>
+        <li><a href={`${base}/publicaties/`}>{t.nav.publications}</a></li>
+        <li><a href={`${base}/#contact`}>{t.nav.contact}</a></li>
+      </ul>
+    </nav>
+    <ul class="lang" aria-label={t.langLabel}>
+      {languages.map((l) => (
+        <li><a href={swap(l)} hreflang={l} lang={l} title={langNames[l]} aria-current={l === lang ? "true" : undefined}>{l.toUpperCase()}</a></li>
+      ))}
+    </ul>
+  </div>
+</header>
+<slot />
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <p><strong>{t.siteTitle}</strong><br>{t.footer.directorate}<br>{t.footer.institute}</p>
+      <p>{t.footer.addressLabel} <em>{t.footer.address}</em></p>
+    </div>
+    <div>
+      <p><a href={`https://www.naturalsciences.be/${lang}`}>naturalsciences.be</a><br><a href="https://mareco-odnature.naturalsciences.be">MARECO</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
