@@ -281,3 +281,8 @@ export const ui: Record<Lang, Dict> = { nl, fr, en };
 export const getLang = (value: unknown): Lang => (languages as readonly string[]).includes(value as string) ? (value as Lang) : defaultLang;
 export const label = (map: Record<string, string>, key?: string) => (key ? map[key] ?? key : undefined);
 export const langPaths = () => languages.map((lang) => ({ params: { lang } }));
+
+// Voorvoegsel voor het subpad (bv. /sumo_website) uit astro.config.mjs
+const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
+export const withBase = (path: string) => (path.startsWith("/") ? baseUrl + path : path);
+export const stripBase = (path: string) => (path.startsWith(baseUrl) ? path.slice(baseUrl.length) : path);

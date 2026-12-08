@@ -1,16 +1,23 @@
+---
+import { withBase } from "../i18n/ui";
+const nl = withBase("/nl/");
+const fr = withBase("/fr/");
+const en = withBase("/en/");
+---
 <!DOCTYPE html>
 <html lang="nl">
 <head>
 <meta charset="utf-8">
 <title>SUMO</title>
-<link rel="canonical" href="/nl/">
-<noscript><meta http-equiv="refresh" content="0; url=/nl/"></noscript>
-<script is:inline>
+<meta name="robots" content="noindex"> <!-- preview: verwijder deze regel bij livegang -->
+<link rel="canonical" href={nl}>
+<noscript><meta http-equiv="refresh" content={`0; url=${nl}`}></noscript>
+<script is:inline define:vars={{ nl, fr, en }}>
   var l = (navigator.language || "nl").slice(0, 2);
-  location.replace("/" + (l === "fr" || l === "en" ? l : "nl") + "/");
+  location.replace(l === "fr" ? fr : l === "en" ? en : nl);
 </script>
 </head>
 <body>
-<p><a href="/nl/">Nederlands</a> · <a href="/fr/">Français</a> · <a href="/en/">English</a></p>
+<p><a href={nl}>Nederlands</a> · <a href={fr}>Français</a> · <a href={en}>English</a></p>
 </body>
 </html>

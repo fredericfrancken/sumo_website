@@ -2,14 +2,14 @@
 import "@fontsource-variable/rubik";
 import "@fontsource-variable/public-sans";
 import "../styles/global.css";
-import { ui, languages, langNames, type Lang } from "../i18n/ui";
+import { ui, languages, langNames, withBase, stripBase, type Lang } from "../i18n/ui";
 
 const { lang = "nl", title } = Astro.props as { lang?: Lang; title?: string };
 const t = ui[lang];
 const pageTitle = title ?? t.siteTitle;
-const path = Astro.url.pathname;
-const swap = (l: string) => path.replace(/^\/(nl|fr|en)(?=\/|$)/, `/${l}`);
-const base = `/${lang}`;
+const path = stripBase(Astro.url.pathname);
+const swap = (l: string) => withBase(path.replace(/^\/(nl|fr|en)(?=\/|$)/, `/${l}`));
+const base = withBase(`/${lang}`);
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -17,6 +17,7 @@ const base = `/${lang}`;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{pageTitle}</title>
+<meta name="robots" content="noindex"> <!-- preview: verwijder deze regel bij livegang -->
 {languages.map((l) => <link rel="alternate" hreflang={l} href={swap(l)} />)}
 </head>
 <body>

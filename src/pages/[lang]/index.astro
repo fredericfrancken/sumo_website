@@ -1,7 +1,7 @@
 ---
 import Basis from "../../layouts/Basis.astro";
 import { getCollection } from "astro:content";
-import { ui, langPaths, label } from "../../i18n/ui";
+import { ui, langPaths, label, withBase } from "../../i18n/ui";
 
 export function getStaticPaths() {
   return langPaths();
@@ -84,7 +84,7 @@ const team = (await getCollection("team")).sort((a, b) => a.data.order - b.data.
   </div>
   <div class="wrap">
     <figure class="kaart">
-      <img src="/photos/thorntonbank-mbes-uitsnede.jpg" width="1145" height="358" loading="lazy" alt={t.seabed.imgAlt}>
+      <img src={withBase("/photos/thorntonbank-mbes-uitsnede.jpg")} width="1145" height="358" loading="lazy" alt={t.seabed.imgAlt}>
       <div class="legend">
         <div class="legend-bar" role="img" aria-label={t.seabed.legendAria}></div>
         <ol class="legend-ticks" aria-hidden="true">
@@ -120,10 +120,10 @@ const team = (await getCollection("team")).sort((a, b) => a.data.order - b.data.
       {team.map((p) => (
         <li class={p.data.tag === "Teamleader" ? "lead-member" : undefined}>
           {p.data.photo
-            ? <img class="ava" src={p.data.photo} alt="" width="104" height="104" loading="lazy" />
+            ? <img class="ava" src={withBase(p.data.photo)} alt="" width="104" height="104" loading="lazy" />
             : <span class="ava" aria-hidden="true">{p.data.initials}</span>}
           <div>
-            <b><a class="cardlink" href={`/${lang}/team/${p.id}/`}>{p.data.name}</a></b>
+            <b><a class="cardlink" href={withBase(`/${lang}/team/${p.id}/`)}>{p.data.name}</a></b>
             {p.data.role && <small>{label(t.roles, p.data.role)}</small>}
             {p.data.tag && <span class="tag">{label(t.tags, p.data.tag)}</span>}
           </div>
