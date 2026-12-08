@@ -82,5 +82,23 @@
   "doi": "10.3390/geosciences9010034",
   "pdf": "/pdf/Giacomo Montereale-Gavazzi_2019.pdf",
   "members": ["matthias-baeye", "frederic-francken", "vera-van-lancker"]
+},
+{
+  "title": "Uncertainty assessment applied to marine subsurface datasets.",
+  "year": 2020,
+  "athors": "Kint, L., Hademenos, V., De Mol, R., Stafleu, J., van Heteren, S., Van Lancker, V. ",
+  "journal": " Quarterly Journal of Engineering Geology and Hydrogeology, 54(1)",
+  "doi": "10.1144/qjegh2020-028",
+  "pdf": "/pdf/Kint et al 2020.pdf",
+  "members": ["lars-kint", "vera-van-lancker"]
 }
+{
+  "title": "Sediment variability in intermittently extracted sandbanks in the Belgian part of the North Sea",
+  "year": 2023,
+  "athors": "Kint, L., Barette, F., Degrendele, K., Roche, M., and Van Lancker, V. "
+  "journal": "Frontiers in Earth Science, 11, 1154564.",
+  "doi": "10.3389/feart.2023.1154564",
+  "pdf": "/pdf/Kinr et al 2023.pdf",
+    "members": ["lars-kint", "vera-van-lancker"]
+  }
 ]
