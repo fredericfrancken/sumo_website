@@ -84,6 +84,7 @@
   "members": ["matthias-baeye", "frederic-francken", "vera-van-lancker"]
 },
 {
+  "id": "LK-uncertainty-assessment",
   "title": "Uncertainty assessment applied to marine subsurface datasets.",
   "year": 2020,
   "athors": "Kint, L., Hademenos, V., De Mol, R., Stafleu, J., van Heteren, S., Van Lancker, V. ",
@@ -93,6 +94,7 @@
   "members": ["lars-kint", "vera-van-lancker"]
 },
 {
+  "id": "LK-sediment-variability",
   "title": "Sediment variability in intermittently extracted sandbanks in the Belgian part of the North Sea",
   "year": 2023,
   "athors": "Kint, L., Barette, F., Degrendele, K., Roche, M., and Van Lancker, V. ",
