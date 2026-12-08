@@ -91,7 +91,7 @@
   "doi": "10.1144/qjegh2020-028",
   "pdf": "/pdf/Kint et al 2020.pdf",
   "members": ["lars-kint", "vera-van-lancker"]
-}
+},
 {
   "title": "Sediment variability in intermittently extracted sandbanks in the Belgian part of the North Sea",
   "year": 2023,
@@ -99,6 +99,6 @@
   "journal": "Frontiers in Earth Science, 11, 1154564.",
   "doi": "10.3389/feart.2023.1154564",
   "pdf": "/pdf/Kinr et al 2023.pdf",
-    "members": ["lars-kint", "vera-van-lancker"]
+  "members": ["lars-kint", "vera-van-lancker"]
   }
 ]
