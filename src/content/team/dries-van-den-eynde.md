@@ -8,3 +8,4 @@ photo: "/photos/dries_van_den_eynde.jpg"
 email: "dvandeneynde@naturalsciences.be"
 orcid: "0000-0001-8723-9396"
 ---
+Bio van Dries Van den Eynde

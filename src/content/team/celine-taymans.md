@@ -7,3 +7,4 @@ photo: "/photos/celine_taymans.jpg"
 tag: "PhD"
 email: "ctaymans@naturalsciences.be"
 ---
+Bio van Céline
