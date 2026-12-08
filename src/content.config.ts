@@ -24,6 +24,7 @@ const publicaties = defineCollection({
     year: z.number(),
     journal: z.string().optional(),
     doi: z.string().optional(),
+    pdf: z.string().optional(),
     members: z.array(z.string()).optional(),
   }),
 });

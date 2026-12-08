@@ -54,6 +54,7 @@ const hasBio = Boolean(entry.body && entry.body.trim());
               <b>{p.data.title}</b> ({p.data.year})<br />
               {p.data.authors}{p.data.journal && <>. <em>{p.data.journal}</em></>}
               {p.data.doi && <> · <a href={`https://doi.org/${p.data.doi}`}>DOI</a></>}
+              {p.data.pdf && <> · <a href={withBase(p.data.pdf)} download>PDF</a></>}
             </li>
           ))}
         </ul>

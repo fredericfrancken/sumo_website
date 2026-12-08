@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Basis from "../../layouts/Basis.astro";
-import { ui, langPaths } from "../../i18n/ui";
+import { ui, langPaths, withBase } from "../../i18n/ui";
 
 export function getStaticPaths() {
   return langPaths();
@@ -27,6 +27,7 @@ const years = [...new Set(pubs.map((p) => p.data.year))].sort((a, b) => b - a);
               <b>{p.data.title}</b><br />
               {p.data.authors}{p.data.journal && <>. <em>{p.data.journal}</em></>}
               {p.data.doi && <> · <a href={`https://doi.org/${p.data.doi}`}>DOI</a></>}
+              {p.data.pdf && <> · <a href={withBase(p.data.pdf)} download>PDF</a></>}
             </li>
           ))}
         </ul>
