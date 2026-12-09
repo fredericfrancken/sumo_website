@@ -8,5 +8,9 @@ summary:
   nl: "Korte beschrijving van de campagne: doel, gebied en wat er gemeten werd."
   fr: "Brève description de la campagne : objectif, zone et mesures effectuées."
   en: "Short description of the campaign: aim, area and what was measured."
-photos: ["/photos/2026-06-23-RVBelgica.png"]
+photos: 
+- src: "/photos/campagnes/2026-06-23-RVBelgica.png"
+  caption: "RV Belgica tijdens de campagne van juni 2026"
+- src: "/photos/campagnes/2026_06_23-tripod.jpg"
+  caption: "Tripode op achterdek - (c)Louise Delhaye"
 ---
