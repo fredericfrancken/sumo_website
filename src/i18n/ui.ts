@@ -34,9 +34,9 @@ const nl = {
     intro: "Metingen vormen de eerste pijler van ons onderzoek. We varen uit met het onderzoeksschip RV <em>Belgica</em> en plaatsen instrumenten op de zeebodem.",
     tools: [
       { name: "ADCP", text: "Een Acoustic Doppler Current Profiler meet het volledige stromingsprofiel in de waterkolom. Hij zit ingebouwd in de <em>Belgica</em> of ligt op de bodem." },
-      { name: "Tripode", text: "Een groot metalen frame op de zeebodem met instrumenten die langdurig meten: CTD (zout, temperatuur en diepte), optische troebelheidssensoren, een elektromagnetische stroommeter en een kleine ADCP." },
+      { name: "Tripode", text: "Een groot metalen frame op de zeebodem met instrumenten die langdurig meten: CTD (zout, temperatuur en diepte), optische troebelheidssensoren, een elektromagnetische stroommeter, een fluorimeter en een kleine ADCP." },
       { name: "LISST", text: "Schat sedimentdeeltjes en de grootte van slibvlokken in het water. Daaruit berekenen we de valsnelheid van de vlokken." },
-      { name: "Niskin-flessen", text: "Waterstalen vanop de <em>Belgica</em> worden gefilterd. Zo kennen we de echte sedimentconcentratie en ijken we de troebelheidsmetingen." },
+      { name: "Niskin-flessen", text: "Waterstalen vanop de <em>Belgica</em> worden gefilterd. Zo kennen we de echte sedimentconcentratie en ijken we de troebelheidsmetingen. Ook meten we het gehalte aan organische koolstof in zwevend sediment, en brengen we zo de dynamiek van deeltjes in verband met de koolstofcyclus." },
       { name: "Van Veen-grijper", text: "Neemt een hap uit de zeebodem. In het labo bepalen we welke sedimenten er liggen, de korrelgrootte en het organisch materiaal." },
       { name: "Multibeam echosounder (MBES)", text: "Meet met vele geluidsbundels tegelijk de waterdiepte en de weerkaatsing van de zeebodem. Daaruit maken we reliëfkaarten en karakteriseren we het bodemtype." },
       { name: "Satellietbeelden", text: "In samenwerking met het REMSEM-team schatten we het materiaal in suspensie aan het wateroppervlak." },
@@ -58,7 +58,7 @@ const nl = {
     caption: "Bathymetrie van de Thorntonbank, gemeten met de EM2040 multibeam echosounder (MBES) aan boord van RV <em>Belgica</em> op 23–24 juni en 27–28 juli 2026.",
   },
   models: {
-    title: "Numerieke modellen",
+    title: "Numerieke modellen - to be updated",
     intro: "Computermodellen beschrijven het gedrag van de zee. We gebruiken ze voor voorspellingen en om het effect van beheersacties te beoordelen.",
     list: [
       { code: "mu-STM", title: "Slibtransportmodel", paras: [
@@ -128,9 +128,9 @@ const fr: Dict = {
     intro: "Les mesures constituent le premier pilier de notre recherche. Nous partons en mer avec le navire de recherche RV <em>Belgica</em> et installons des instruments sur le fond marin.",
     tools: [
       { name: "ADCP", text: "Un Acoustic Doppler Current Profiler mesure le profil complet du courant dans la colonne d’eau. Il est intégré au <em>Belgica</em> ou posé sur le fond." },
-      { name: "Trépied", text: "Un grand cadre métallique posé sur le fond marin, équipé d’instruments qui mesurent sur de longues périodes : CTD (salinité, température et profondeur), capteurs optiques de turbidité, un courantomètre électromagnétique et un petit ADCP." },
+      { name: "Trépied", text: "Un grand cadre métallique posé sur le fond marin, équipé d’instruments qui effectuent des mesures sur de longues périodes : un CTD (salinité, température et profondeur), des capteurs optiques de turbidité, un courantomètre électromagnétique, un fluorimètre et un petit ADCP." },
       { name: "LISST", text: "Estime les particules de sédiment et la taille des flocs de vase dans l’eau. Nous en déduisons la vitesse de chute des flocs." },
-      { name: "Bouteilles Niskin", text: "Les échantillons d’eau prélevés depuis le <em>Belgica</em> sont filtrés. Nous connaissons ainsi la concentration réelle en sédiments et calibrons les mesures de turbidité." },
+      { name: "Bouteilles Niskin", text: "Des échantillons d’eau prélevés à bord du <em>Belgica</em> sont filtrés. Cela nous permet de déterminer la concentration réelle de sédiments et d’étalonner les mesures de turbidité. Nous mesurons également la teneur en carbone organique des sédiments en suspension, reliant ainsi la dynamique des particules au cycle du carbone." },
       { name: "Benne Van Veen", text: "Prélève une portion du fond marin. En laboratoire, nous déterminons les sédiments présents, la granulométrie et la matière organique." },
       { name: "Sondeur multifaisceaux (MBES)", text: "Mesure simultanément, avec de nombreux faisceaux acoustiques, la profondeur de l’eau et la réflexion du fond marin. Nous en tirons des cartes de relief et caractérisons le type de fond." },
       { name: "Images satellites", text: "En collaboration avec l’équipe REMSEM, nous estimons la matière en suspension à la surface de l’eau." },
@@ -152,7 +152,7 @@ const fr: Dict = {
     caption: "Bathymétrie du Thorntonbank, mesurée avec le sondeur multifaisceaux (MBES) EM2040 à bord du RV <em>Belgica</em> les 23–24 juin et 27–28 juillet 2026.",
   },
   models: {
-    title: "Modèles numériques",
+    title: "Modèles numériques - to be updated",
     intro: "Les modèles informatiques décrivent le comportement de la mer. Nous les utilisons pour faire des prévisions et pour évaluer l’effet des mesures de gestion.",
     list: [
       { code: "mu-STM", title: "Modèle de transport de vase", paras: [
@@ -218,9 +218,9 @@ const en: Dict = {
     intro: "Measurements are the first pillar of our research. We sail out on the research vessel RV <em>Belgica</em> and place instruments on the seabed.",
     tools: [
       { name: "ADCP", text: "An Acoustic Doppler Current Profiler measures the full current profile in the water column. It is built into the <em>Belgica</em> or placed on the seabed." },
-      { name: "Tripod", text: "A large metal frame on the seabed carrying instruments that measure over long periods: CTD (salinity, temperature and depth), optical turbidity sensors, an electromagnetic current meter and a small ADCP." },
+      { name: "Tripod", text: "A large metal frame on the seabed, equipped with instruments that take long-term measurements: a CTD (salinity, temperature and depth), optical turbidity sensors, an electromagnetic current meter, a fluorometer, and a small ADCP." },
       { name: "LISST", text: "Estimates sediment particles and the size of mud flocs in the water. From this we calculate the settling velocity of the flocs." },
-      { name: "Niskin bottles", text: "Water samples taken from the <em>Belgica</em> are filtered. This gives us the actual sediment concentration and lets us calibrate the turbidity measurements." },
+      { name: "Niskin bottles", text: "Water samples collected aboard the <em>Belgica</em> are filtered. This lets us determine the actual sediment concentration and calibrate the turbidity measurements. We also measure the organic carbon content of suspended sediment, linking particle dynamics to the carbon cycle." },
       { name: "Van Veen grab", text: "Takes a bite out of the seabed. In the laboratory we determine which sediments are present, the grain size and the organic matter." },
       { name: "Multibeam echosounder (MBES)", text: "Uses many acoustic beams at once to measure water depth and the reflection from the seabed. From this we make relief maps and characterise the seabed type." },
       { name: "Satellite images", text: "In collaboration with the REMSEM team we estimate suspended matter at the water surface." },
@@ -242,7 +242,7 @@ const en: Dict = {
     caption: "Bathymetry of the Thornton Bank, measured with the EM2040 multibeam echosounder (MBES) on board RV <em>Belgica</em> on 23–24 June and 27–28 July 2026.",
   },
   models: {
-    title: "Numerical models",
+    title: "Numerical models- to be updated",
     intro: "Computer models describe how the sea behaves. We use them for forecasts and to assess the effect of management actions.",
     list: [
       { code: "mu-STM", title: "Mud transport model", paras: [

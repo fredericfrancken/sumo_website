@@ -1,0 +1,90 @@
+---
+import { getCollection } from "astro:content";
+import Basis from "../../layouts/Basis.astro";
+import { langPaths, withBase } from "../../i18n/ui";
+import { fw } from "../../i18n/veldwerk";
+import "../../styles/veldwerk.css";
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const { lang } = Astro.params as { lang: "nl" | "fr" | "en" };
+const t = fw[lang];
+const byStartDesc = (a: any, b: any) => b.data.start.localeCompare(a.data.start);
+const campaigns = (await getCollection("campagnes")).sort(byStartDesc);
+const series = (await getCollection("meetreeksen")).sort(byStartDesc);
+
+const fmt = new Intl.DateTimeFormat(lang, { day: "numeric", month: "long", year: "numeric" });
+const period = (d: { start: string; end?: string }) => {
+  const a = new Date(d.start);
+  if (!d.end) return `${fmt.format(a)} – ${t.present}`;
+  return d.start === d.end ? fmt.format(a) : fmt.formatRange(a, new Date(d.end));
+};
+const text = (s: any) => s[lang] ?? s.nl;
+---
+<Basis lang={lang} title={`${t.title} – SUMO`}>
+  <main class="wrap page">
+    <h1>{t.title}</h1>
+    <p class="lead-text">{t.intro}</p>
+
+    <section id="campagnes" style="padding-top:2rem">
+      <h2>{t.campaigns}</h2>
+      <p>{t.campaignsIntro}</p>
+      {campaigns.length === 0 && <p>{t.empty}</p>}
+      {campaigns.map((c) => (
+        <article class="fieldcard">
+          <h3>{c.data.title}</h3>
+          <dl class="facts">
+            <dt>{t.period}</dt><dd>{period(c.data)}</dd>
+            {c.data.vessel && <><dt>{t.vessel}</dt><dd>{c.data.vessel}</dd></>}
+            {c.data.area && <><dt>{t.area}</dt><dd>{c.data.area}</dd></>}
+          </dl>
+          <p>{text(c.data.summary)}</p>
+          {c.data.photos && c.data.photos.length > 0 ? (
+            <div class="gallery">
+              {c.data.photos.map((p) => (
+                <figure>
+                  <a href={withBase(p.src)}><img src={withBase(p.src)} alt={p.caption ?? ""} loading="lazy" /></a>
+                  {p.caption && <figcaption>{p.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          ) : <p class="notice">{t.noPhotos}</p>}
+        </article>
+      ))}
+    </section>
+
+    <section id="langetermijn" style="padding-top:2rem">
+      <h2>{t.longterm}</h2>
+      <p>{t.longtermIntro}</p>
+      {series.length === 0 && <p>{t.empty}</p>}
+      {series.map((s) => (
+        <article class="fieldcard">
+          <h3>{s.data.title}</h3>
+          <dl class="facts">
+            <dt>{t.period}</dt><dd>{period(s.data)}</dd>
+            {s.data.station && <><dt>{t.station}</dt><dd>{s.data.station}</dd></>}
+          </dl>
+          {s.data.instruments && s.data.instruments.length > 0 && (
+            <ul class="chips" aria-label={t.instruments}>
+              {s.data.instruments.map((i) => <li>{i}</li>)}
+            </ul>
+          )}
+          <p>{text(s.data.summary)}</p>
+          {s.data.figures && s.data.figures.length > 0 && (
+            <div class="gallery figure-wide">
+              {s.data.figures.map((f) => (
+                <figure>
+                  <a href={withBase(f.src)}><img src={withBase(f.src)} alt={f.caption ?? ""} loading="lazy" /></a>
+                  {f.caption && <figcaption>{f.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
+          )}
+          {s.data.dataUrl && <p><a href={s.data.dataUrl.startsWith("http") ? s.data.dataUrl : withBase(s.data.dataUrl)} download>{t.download}</a></p>}
+        </article>
+      ))}
+    </section>
+  </main>
+</Basis>

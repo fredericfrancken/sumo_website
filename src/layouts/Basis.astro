@@ -3,6 +3,7 @@ import "@fontsource-variable/rubik";
 import "@fontsource-variable/public-sans";
 import "../styles/global.css";
 import { pj } from "../i18n/projecten";
+import { fw } from "../i18n/veldwerk";
 import { ui, languages, langNames, withBase, stripBase, type Lang } from "../i18n/ui";
 
 const { lang = "nl", title } = Astro.props as { lang?: Lang; title?: string };
@@ -33,6 +34,7 @@ const base = withBase(`/${lang}`);
         <li><a href={`${base}/#modellen`}>{t.nav.models}</a></li>
         <li><a href={`${base}/#team`}>{t.nav.team}</a></li>
         <li><a href={`${base}/projecten/`}>{pj[lang].nav}</a></li>
+        <li><a href={`${base}/veldwerk/`}>{fw[lang].nav}</a></li>
         <li><a href={`${base}/publicaties/`}>{t.nav.publications}</a></li>
         <li><a href={`${base}/#contact`}>{t.nav.contact}</a></li>
       </ul>
@@ -52,7 +54,7 @@ const base = withBase(`/${lang}`);
       <p>{t.footer.addressLabel} <em>{t.footer.address}</em></p>
     </div>
     <div>
-      <p><a href={`https://www.naturalsciences.be/${lang}`}>naturalsciences.be</a><br><a href="https://mareco-odnature.naturalsciences.be">MARECO</a></p>
+      <p><a href={`https://www.naturalsciences.be/${lang}`}>naturalsciences.be</a><br><a href="https://mareco-odnature.naturalsciences.be">MARECO</a><br><a href="https://ecomod.be">ECOMOD</a><br><a href="https://odnature.naturalsciences.be/remsem/">REMSEM</a></p>
     </div>
   </div>
 </footer>

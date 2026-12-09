@@ -2,6 +2,9 @@
 import Basis from "../../layouts/Basis.astro";
 import { getCollection } from "astro:content";
 import { ui, langPaths, label, withBase } from "../../i18n/ui";
+import { instrumenten } from "../../i18n/instrumenten";
+import "../../styles/instrumenten.css";
+
 
 export function getStaticPaths() {
   return langPaths();
@@ -9,6 +12,7 @@ export function getStaticPaths() {
 
 const { lang } = Astro.params as { lang: "nl" | "fr" | "en" };
 const t = ui[lang];
+const inst = instrumenten[lang];
 const team = (await getCollection("team")).sort((a, b) => a.data.order - b.data.order);
 ---
 <Basis lang={lang}>
@@ -61,11 +65,16 @@ const team = (await getCollection("team")).sort((a, b) => a.data.order - b.data.
   <div class="wrap">
     <h2>{t.measurements.title}</h2>
     <p set:html={t.measurements.intro} />
+    {inst.groups.map((g) => (
+  <>
+    <h3 class="tool-group">{g.title}</h3>
     <dl class="tools">
-      {t.measurements.tools.map((x) => (
-        <div><dt>{x.name}</dt><dd set:html={x.text} /></div>
+      {g.items.map((x) => (
+        <div><dt>{x.name}{x.inhouse && <span class="tag">{inst.inhouse}</span>}</dt><dd set:html={x.text} /></div>
       ))}
     </dl>
+  </>
+))}
   </div>
 </section>
 

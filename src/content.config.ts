@@ -39,6 +39,33 @@ const projecten = defineCollection({
   }),
 });
 
+const campagnes = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/campagnes" }),
+  schema: z.object({
+    title: z.string(),
+    start: z.string(),
+    end: z.string().optional(),
+    vessel: z.string().optional(),
+    area: z.string().optional(),
+    summary: z.object({ nl: z.string(), fr: z.string().optional(), en: z.string().optional() }),
+    photos: z.array(z.object({ src: z.string(), caption: z.string().optional() })).optional(),
+  }),
+});
+
+const meetreeksen = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/meetreeksen" }),
+  schema: z.object({
+    title: z.string(),
+    station: z.string().optional(),
+    start: z.string(),
+    end: z.string().optional(),
+    instruments: z.array(z.string()).optional(),
+    summary: z.object({ nl: z.string(), fr: z.string().optional(), en: z.string().optional() }),
+    figures: z.array(z.object({ src: z.string(), caption: z.string().optional() })).optional(),
+    dataUrl: z.string().optional(),
+  }),
+});
+
 const publicaties = defineCollection({
   loader: file("./src/data/publicaties.json"),
   schema: z.object({
@@ -52,4 +79,4 @@ const publicaties = defineCollection({
   }),
 });
 
-export const collections = { team, publicaties, projecten  };
+export const collections = { team, publicaties, projecten, campagnes, meetreeksen  };
