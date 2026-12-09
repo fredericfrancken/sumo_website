@@ -1,0 +1,13 @@
+.projects{list-style:none;margin:1rem 0 3rem;padding:0;display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(20rem,1fr))}
+.proj{position:relative;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--mud);padding:1.25rem 1.5rem}
+.proj.ongoing{border-left-color:var(--sea)}
+.proj h3{margin:.5rem 0}
+.proj p{margin:0 0 .5rem;color:var(--muted);font-size:1rem}
+.proj a.cardlink{text-decoration:none}
+.proj a.cardlink::after{content:"";position:absolute;inset:0}
+.proj:hover{outline:2px solid var(--sea);outline-offset:-2px}
+.proj-period{color:var(--muted);font-size:.9rem;margin-left:.5rem}
+.facts{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1.5rem;margin:1.25rem 0;max-width:60ch}
+.facts dt{font-weight:600}
+.facts dd{margin:0}
+.lead-text{font-size:1.15rem}

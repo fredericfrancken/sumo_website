@@ -16,6 +16,29 @@ const team = defineCollection({
   }),
 });
 
+const projecten = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/projecten" }),
+  schema: z.object({
+    title: z.string(),
+    type: z.enum(["onderzoek", "monitoring"]),
+    status: z.enum(["lopend", "afgelopen"]),
+    start: z.number(),
+    end: z.number().optional(),
+    funder: z.string().optional(),
+    partners: z.array(z.string()).optional(),
+    members: z.array(z.string()).optional(),
+    url: z.string().optional(),
+    summary: z.object({ nl: z.string(), fr: z.string().optional(), en: z.string().optional() }),
+    reports: z.array(z.object({
+      title: z.string(),
+      year: z.number().optional(),
+      authors: z.string().optional(),
+      pdf: z.string().optional(),
+      url: z.string().optional(),
+    })).optional(),
+  }),
+});
+
 const publicaties = defineCollection({
   loader: file("./src/data/publicaties.json"),
   schema: z.object({
@@ -29,4 +52,4 @@ const publicaties = defineCollection({
   }),
 });
 
-export const collections = { team, publicaties };
+export const collections = { team, publicaties, projecten  };

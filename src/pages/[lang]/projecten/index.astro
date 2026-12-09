@@ -1,0 +1,49 @@
+---
+import { getCollection } from "astro:content";
+import Basis from "../../../layouts/Basis.astro";
+import { langPaths, withBase } from "../../../i18n/ui";
+import { pj } from "../../../i18n/projecten";
+import "../../../styles/projecten.css";
+
+export function getStaticPaths() {
+  return langPaths();
+}
+
+const { lang } = Astro.params as { lang: "nl" | "fr" | "en" };
+const t = pj[lang];
+const all = await getCollection("projecten");
+const sorted = [...all].sort((a, b) =>
+  a.data.status === b.data.status ? b.data.start - a.data.start : a.data.status === "lopend" ? -1 : 1
+);
+const groups = [
+  { key: "onderzoek", title: t.research },
+  { key: "monitoring", title: t.monitoring },
+];
+const period = (d: any) =>
+  d.end ? `${d.start}–${d.end}` : d.status === "lopend" ? `${d.start}–${t.present}` : `${d.start}`;
+---
+<Basis lang={lang} title={`${t.title} – SUMO`}>
+  <main class="wrap page">
+    <h1>{t.title}</h1>
+    <p class="lead-text">{t.intro}</p>
+    {groups.map((g) => {
+      const items = sorted.filter((p) => p.data.type === g.key);
+      return items.length > 0 && (
+        <>
+          <h2>{g.title}</h2>
+          <ul class="projects">
+            {items.map((p) => (
+              <li class={p.data.status === "lopend" ? "proj ongoing" : "proj"}>
+                <span class="tag">{p.data.status === "lopend" ? t.ongoing : t.finished}</span>
+                <span class="proj-period">{period(p.data)}</span>
+                <h3><a class="cardlink" href={withBase(`/${lang}/projecten/${p.id}/`)}>{p.data.title}</a></h3>
+                <p>{p.data.summary[lang] ?? p.data.summary.nl}</p>
+                {p.data.reports && p.data.reports.length > 0 && <small>{p.data.reports.length} {t.reportCount}</small>}
+              </li>
+            ))}
+          </ul>
+        </>
+      );
+    })}
+  </main>
+</Basis>

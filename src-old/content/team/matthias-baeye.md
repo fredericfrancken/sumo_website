@@ -1,7 +1,0 @@
----
-name: "Matthias Baeye"
-initials: "MB"
-role: "Marine geologist"
-order: 6
-email: "mbaeye@naturalsciences.be"
----

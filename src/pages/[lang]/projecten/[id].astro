@@ -1,0 +1,75 @@
+---
+import { getCollection, render } from "astro:content";
+import Basis from "../../../layouts/Basis.astro";
+import { languages, withBase } from "../../../i18n/ui";
+import { pj } from "../../../i18n/projecten";
+import "../../../styles/projecten.css";
+
+export async function getStaticPaths() {
+  const projecten = await getCollection("projecten");
+  const team = await getCollection("team");
+  return languages.flatMap((lang) =>
+    projecten.map((entry) => ({
+      params: { lang, id: entry.id },
+      props: {
+        entry,
+        people: (entry.data.members ?? [])
+          .map((id) => team.find((m) => m.id === id))
+          .filter(Boolean),
+      },
+    }))
+  );
+}
+
+const { lang } = Astro.params as { lang: "nl" | "fr" | "en" };
+const t = pj[lang];
+const { entry, people } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const hasBody = Boolean(entry.body && entry.body.trim());
+const period = d.end ? `${d.start}–${d.end}` : d.status === "lopend" ? `${d.start}–${t.present}` : `${d.start}`;
+---
+<Basis lang={lang} title={`${d.title} – SUMO`}>
+  <main class="wrap page">
+    <p><a href={withBase(`/${lang}/projecten/`)}>{t.back}</a></p>
+    <span class="tag">{d.status === "lopend" ? t.ongoing : t.finished}</span>
+    <h1>{d.title}</h1>
+    <p class="lead-text">{d.summary[lang] ?? d.summary.nl}</p>
+
+    <dl class="facts">
+      <dt>{t.period}</dt><dd>{period}</dd>
+      {d.funder && <><dt>{t.funder}</dt><dd>{d.funder}</dd></>}
+      {d.partners && d.partners.length > 0 && <><dt>{t.partners}</dt><dd>{d.partners.join(", ")}</dd></>}
+      {people.length > 0 && (
+        <>
+          <dt>{t.members}</dt>
+          <dd>{people.map((m, i) => (<>{i > 0 && ", "}<a href={withBase(`/${lang}/team/${m.id}/`)}>{m.data.name}</a></>))}</dd>
+        </>
+      )}
+      {d.url && <><dt>{t.website}</dt><dd><a href={d.url}>{d.url}</a></dd></>}
+    </dl>
+
+    {hasBody && (
+      <div class="bio">
+        {lang !== "nl" && <p class="notice">{t.notice}</p>}
+        <Content />
+      </div>
+    )}
+
+    {d.reports && d.reports.length > 0 && (
+      <>
+        <h2>{t.reports}</h2>
+        <ul class="pubs">
+          {d.reports.map((r) => (
+            <li>
+              <b>{r.title}</b>{r.year && <> ({r.year})</>}
+              {r.authors && <><br />{r.authors}</>}
+              {r.pdf && <> · <a href={withBase(r.pdf)} download>PDF</a></>}
+              {r.url && <> · <a href={r.url}>{t.link}</a></>}
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </main>
+</Basis>
