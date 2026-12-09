@@ -8,5 +8,5 @@ summary:
   nl: "Korte beschrijving van de campagne: doel, gebied en wat er gemeten werd."
   fr: "Brève description de la campagne : objectif, zone et mesures effectuées."
   en: "Short description of the campaign: aim, area and what was measured."
-photos: []
+photos: ["/photos/2026-06-23-RVBelgica.png"]
 ---
