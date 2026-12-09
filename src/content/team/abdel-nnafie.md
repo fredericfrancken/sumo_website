@@ -6,8 +6,6 @@ order: 14
 email: "annafie@naturalsciences.be"
 photo: "/photos/abdel_nnafie.jpg"
 ---
-I studied at Utrecht University in the Netherlands, where I obtained my PhD in 2014, focusing on the morphodynamics of large-scale marine sandbanks. 
+Ik studeerde aan de Universiteit Utrecht, waar ik in 2014 promoveerde op de morfodynamiek van grootschalige mariene zandbanken. Sindsdien richt mijn onderzoek zich op uiteenlopende onderwerpen, waaronder de hydrodynamiek en morfodynamiek van kust- en estuariumsystemen, kustlijnverandering, sedimenttransport en vervuiling van de zee door plastic. 
 
-Since then, my research has covered a wide range of topics, including hydrodynamics and morphodynamics of coastal and estuarine systems, shoreline evolution, sediment transport, and marine plastic pollution. 
-
-Since 1 October 2026, I have been working on the Blue Alkalinity project at RBINS, investigating the potential of depositing certain minerals at the seabed for atmospheric CO₂ removal through coastal ocean alkalinity enhancement.
+Sinds 1 oktober 2026 werk ik bij het KBIN aan het project Blue Alkalinity. Daar onderzoek ik of het afzetten van bepaalde mineralen op de zeebodem kan bijdragen aan de verwijdering van CO₂ uit de atmosfeer door de alkaliniteit van kustwateren te verhogen.
