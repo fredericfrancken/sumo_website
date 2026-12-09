@@ -12,5 +12,5 @@ photos:
 - src: "/photos/campagnes/2026-06-23-RVBelgica.png"
   caption: "RV Belgica tijdens de campagne van juni 2026"
 - src: "/photos/campagnes/2026_06_23-tripod.jpg"
-  caption: "Tripode op achterdek - (c)Louise Delhaye"
+  caption: "Tripode op achterdek - pictures: Louise Delhaye"
 ---
