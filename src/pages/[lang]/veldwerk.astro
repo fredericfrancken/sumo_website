@@ -95,7 +95,7 @@ const href = (u: string) => (u.startsWith("http") ? u : withBase(u));
                       ))}
                     </div>
                   )}
-                  {s.data.chart && <Tijdreeks csv={s.data.chart.csv} preset={s.data.chart.preset} lang={lang} />}
+                  {s.data.chart && <Tijdreeks csv={s.data.chart.csv} preset={s.data.chart.preset} lang={lang} from={s.data.chart.from} to={s.data.chart.to} />}
                   {dataLink(s) && <p><a href={href(dataLink(s))} download>{t.download}</a></p>}
                 </div>
               </details>

@@ -63,7 +63,7 @@ const meetreeksen = defineCollection({
     summary: z.object({ nl: z.string(), fr: z.string().optional(), en: z.string().optional() }),
     figures: z.array(z.object({ src: z.string(), caption: z.string().optional() })).optional(),
     dataUrl: z.string().optional(),
-    chart: z.object({ csv: z.string(), preset: z.string() }).optional(),
+    cchart: z.object({ csv: z.string(), preset: z.string(), from: z.string().optional(), to: z.string().optional() }).optional(),
   }),
 });
 

@@ -9,6 +9,7 @@ export const fw: Record<Lang, Record<string, string>> = {
     vessel: "Schip", area: "Gebied", period: "Periode", station: "Locatie", instruments: "Instrumenten",
     present: "heden",
     seriesCount: "meetreeks(en)",
+    chartTrim: "Getoond: de periode waarin het instrument in het water stond. De download bevat alle gegevens.",
     chartHint: "Sleep over de grafiek om in te zoomen. Dubbelklik om terug te keren. Tijden in UTC.", chartLoading: "Grafiek laden…", chartError: "De gegevens konden niet worden geladen.", chartNoData: "Geen geldige gegevens in dit bestand.", download: "Gegevens downloaden", noPhotos: "Foto’s volgen binnenkort.", empty: "Nog geen gegevens beschikbaar.",
   },
   fr: {
@@ -19,6 +20,7 @@ export const fw: Record<Lang, Record<string, string>> = {
     vessel: "Navire", area: "Zone", period: "Période", station: "Emplacement", instruments: "Instruments",
     present: "présent",
     seriesCount: "série(s)",
+    chartTrim: "Affiché : la période pendant laquelle l’instrument était dans l’eau. Le téléchargement contient toutes les données.",
     chartHint: "Faites glisser sur le graphique pour zoomer. Double-cliquez pour revenir. Heures en UTC.", chartLoading: "Chargement du graphique…", chartError: "Les données n’ont pas pu être chargées.", chartNoData: "Aucune donnée valide dans ce fichier.", download: "Télécharger les données", noPhotos: "Photos à venir.", empty: "Aucune donnée disponible pour le moment.",
   },
   en: {
@@ -29,6 +31,7 @@ export const fw: Record<Lang, Record<string, string>> = {
     vessel: "Vessel", area: "Area", period: "Period", station: "Location", instruments: "Instruments",
     present: "present",
     seriesCount: "series",
+    chartTrim: "Shown: the period during which the instrument was in the water. The download contains all data.",
     chartHint: "Drag across the chart to zoom in. Double-click to reset. Times in UTC.", chartLoading: "Loading chart…", chartError: "The data could not be loaded.", chartNoData: "No valid data in this file.", download: "Download data", noPhotos: "Photos coming soon.", empty: "No data available yet.",
   },
 };

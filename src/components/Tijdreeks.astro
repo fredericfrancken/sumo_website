@@ -4,7 +4,8 @@ import { presets } from "../i18n/grafieken";
 import { withBase } from "../i18n/ui";
 import { fw } from "../i18n/veldwerk";
 
-const { csv, preset, lang = "nl" } = Astro.props as { csv: string; preset: string; lang?: "nl" | "fr" | "en" };
+const { csv, preset, lang = "nl", from, to } = Astro.props as { csv: string; preset: string; lang?: "nl" | "fr" | "en"; from?: string; to?: string };
+const toSec = (v?: string) => (v ? Date.parse(v.trim().replace(" ", "T") + (v.includes("Z") ? "" : "Z")) / 1000 : null);
 const t = fw[lang];
 const panels = (presets[preset] ?? []).map((p) => ({
   title: p.title[lang],
@@ -12,30 +13,35 @@ const panels = (presets[preset] ?? []).map((p) => ({
   kind: p.kind ?? "line",
   range: p.range ?? null,
   ticks: p.ticks ?? null,
-  series: p.series.map((s) => ({ key: s.key, label: s.label[lang] })),
+  heat: p.heat ?? null,
+  series: (p.series ?? []).map((s) => ({ key: s.key, label: s.label[lang] })),
   fallback: p.fallback
     ? { series: p.fallback.series.map((s) => ({ key: s.key, label: s.label[lang] })), note: p.fallback.note[lang] }
     : null,
 }));
 const config = {
   csv: withBase(csv),
+  from: toSec(from),
+  to: toSec(to),
   panels,
-  texts: { loading: t.chartLoading, error: t.chartError, noData: t.chartNoData, hint: t.chartHint },
+  texts: { trimmed: t.chartTrim, loading: t.chartLoading, error: t.chartError, noData: t.chartNoData, hint: t.chartHint },
 };
 ---
 <div class="tijdreeks" data-config={JSON.stringify(config)}>
   <p class="notice">{t.chartHint}</p>
+  {(from || to) && <p class="notice">{t.chartTrim}</p>}
   <div class="tr-panels" aria-live="polite">{t.chartLoading}</div>
 </div>
 
 <script>
   import uPlot from "uplot";
-  import { parseCsv, pickSeries } from "./tijdreeks-lib.js";
+  import { parseCsv, trimTable, pickSeries, heatData, percentileRange, makeLut, buildRgba, edges } from "./tijdreeks-lib.js";
 
   const css = (name: string, fallback: string) =>
     getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
   const fmtTime = (v: number | null) => (v == null ? "–" : new Date(v * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC");
   const fmtVal = (v: number | null) => (v == null ? "–" : String(Math.round(v * 1000) / 1000));
+  const nice = (v: number) => (Math.abs(v) >= 100 ? v.toFixed(0) : Math.abs(v) >= 10 ? v.toFixed(1) : v.toFixed(2));
   let counter = 0;
 
   async function init(el: HTMLElement) {
@@ -46,13 +52,20 @@ const config = {
     try {
       const res = await fetch(cfg.csv);
       if (!res.ok) throw new Error(String(res.status));
-      table = parseCsv(await res.text());
+      table = trimTable(parseCsv(await res.text()), cfg.from, cfg.to);
     } catch {
       host.textContent = cfg.texts.error;
       return;
     }
 
     let plots: any[] = [];
+    const message = (wrap: HTMLElement, text: string) => {
+      const p = document.createElement("p");
+      p.className = "notice";
+      p.textContent = text;
+      wrap.append(p);
+    };
+
     const draw = () => {
       plots.forEach((p) => p.destroy());
       plots = [];
@@ -60,6 +73,7 @@ const config = {
       const muted = css("--muted", "#566566");
       const line = css("--line", "#d9d6cc");
       const colors = [css("--sea", "#2f6f6b"), css("--accent", "#b4572b")];
+      const axis = { stroke: muted, grid: { stroke: line, width: 1 }, ticks: { stroke: line, width: 1 } };
 
       for (const panel of cfg.panels) {
         const wrap = document.createElement("div");
@@ -68,21 +82,82 @@ const config = {
         h.textContent = panel.unit ? `${panel.title} (${panel.unit})` : panel.title;
         wrap.append(h);
         host.append(wrap);
+        const width = () => Math.max(host.clientWidth, 280);
 
-        const pick = pickSeries(panel, table.cols);
-        if (!pick) {
-          const p = document.createElement("p");
-          p.className = "notice";
-          p.textContent = cfg.texts.noData;
-          wrap.append(p);
+        // ---- heatmap ----
+        if (panel.kind === "heatmap") {
+          const heat = heatData(table.time, table.cols, panel.heat.prefixes);
+          if (!heat) { message(wrap, cfg.texts.noData); continue; }
+          const diverging = panel.heat.scale === "diverging";
+          const log = !!panel.heat.log;
+          let [vmin, vmax] = panel.heat.range ?? percentileRange(heat.grid);
+          if (diverging) { const m = Math.max(Math.abs(vmin), Math.abs(vmax)); vmin = -m; vmax = m; }
+          if (log) vmin = Math.max(vmin, vmax / 1e4, 1e-6);
+          const lut = makeLut(panel.heat.scale);
+          const rgba = buildRgba(heat, lut, vmin, vmax, log);
+          const img = document.createElement("canvas");
+          img.width = heat.nCols;
+          img.height = heat.values.length;
+          img.getContext("2d")!.putImageData(new ImageData(rgba, heat.nCols, heat.values.length), 0, 0);
+          const ed = edges(heat.values, log);
+
+          const target = document.createElement("div");
+          wrap.append(target);
+          const hookDraw = (u: any) => {
+            const ctx = u.ctx as CanvasRenderingContext2D;
+            const { left, top, width: w, height: ht } = u.bbox;
+            const c0 = Math.max(0, Math.floor((u.scales.x.min - heat.t0) / heat.dt + 0.5));
+            const c1 = Math.min(heat.nCols - 1, Math.ceil((u.scales.x.max - heat.t0) / heat.dt + 0.5));
+            if (c1 < c0) return;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(left, top, w, ht);
+            ctx.clip();
+            ctx.imageSmoothingEnabled = false;
+            const x0 = u.valToPos(heat.t0 + (c0 - 0.5) * heat.dt, "x", true);
+            const x1 = u.valToPos(heat.t0 + (c1 + 0.5) * heat.dt, "x", true);
+            for (let r = 0; r < heat.values.length; r++) {
+              const ya = u.valToPos(ed[r + 1], "y", true);
+              const yb = u.valToPos(ed[r], "y", true);
+              const y0 = Math.floor(Math.min(ya, yb));
+              ctx.drawImage(img, c0, r, c1 - c0 + 1, 1, x0, y0, x1 - x0, Math.ceil(Math.abs(yb - ya)) + 1);
+            }
+            ctx.restore();
+          };
+          const yAxis: any = { ...axis, size: 62, label: panel.heat.yUnit || undefined };
+          const plot = new uPlot(
+            {
+              width: width(),
+              height: 170,
+              legend: { show: false },
+              tzDate: (ts: number) => uPlot.tzDate(new Date(ts * 1e3), "Etc/UTC"),
+              cursor: { points: { show: false }, sync: { key, scales: ["x", null] } },
+              scales: { x: { time: true }, y: { auto: false, distr: log ? 3 : 1, range: [ed[0], ed[ed.length - 1]] } },
+              axes: [axis, yAxis],
+              series: [{}, { show: false }],
+              hooks: { drawClear: [hookDraw] },
+            } as any,
+            [table.time, table.time.map(() => null)] as any,
+            target
+          );
+          plots.push(plot);
+
+          // kleurenschaal
+          const bar = document.createElement("div");
+          bar.className = "tr-colorbar";
+          const stops = Array.from({ length: 9 }, (_, i) => {
+            const j = Math.round((i / 8) * 255) * 3;
+            return `rgb(${lut[j]},${lut[j + 1]},${lut[j + 2]})`;
+          }).join(",");
+          bar.innerHTML = `<span>${nice(vmin)}</span><i style="background:linear-gradient(90deg,${stops})"></i><span>${nice(vmax)}${panel.unit ? " " + panel.unit : ""}</span>`;
+          wrap.append(bar);
           continue;
         }
-        if (pick.note) {
-          const p = document.createElement("p");
-          p.className = "notice";
-          p.textContent = pick.note;
-          wrap.append(p);
-        }
+
+        // ---- lijnen of punten ----
+        const pick = pickSeries(panel, table.cols);
+        if (!pick) { message(wrap, cfg.texts.noData); continue; }
+        if (pick.note) message(wrap, pick.note);
         const target = document.createElement("div");
         wrap.append(target);
 
@@ -96,29 +171,31 @@ const config = {
               : { label: s.label, stroke: color, width: 1.5, spanGaps: false, points: { show: false }, value: (_u: any, v: number | null) => fmtVal(v) }
           );
         });
-        const axis = { stroke: muted, grid: { stroke: line, width: 1 }, ticks: { stroke: line, width: 1 } };
         const yAxis: any = { ...axis, size: 62 };
         if (panel.ticks) yAxis.splits = () => panel.ticks;
 
-        const plot = new uPlot(
-          {
-            width: Math.max(host.clientWidth, 280),
-            height: 150,
-            tzDate: (ts: number) => uPlot.tzDate(new Date(ts * 1e3), "Etc/UTC"),
-            cursor: { sync: { key, scales: ["x", null] } },
-            scales: { x: { time: true }, y: panel.range ? { range: panel.range } : {} },
-            axes: [axis, yAxis],
-            series,
-          } as any,
-          [table.time, ...pick.series.map((s: any) => table.cols[s.key])] as any,
-          target
+        plots.push(
+          new uPlot(
+            {
+              width: width(),
+              height: 150,
+              tzDate: (ts: number) => uPlot.tzDate(new Date(ts * 1e3), "Etc/UTC"),
+              cursor: { sync: { key, scales: ["x", null] } },
+              scales: { x: { time: true }, y: panel.range ? { range: panel.range } : {} },
+              axes: [axis, yAxis],
+              series,
+            } as any,
+            [table.time, ...pick.series.map((s: any) => table.cols[s.key])] as any,
+            target
+          )
         );
-        plots.push(plot);
       }
     };
 
     draw();
-    new ResizeObserver(() => plots.forEach((p) => p.setSize({ width: Math.max(host.clientWidth, 280), height: 150 }))).observe(host);
+    new ResizeObserver(() =>
+      plots.forEach((p) => p.setSize({ width: Math.max(host.clientWidth, 280), height: p.height }))
+    ).observe(host);
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
   }
 
