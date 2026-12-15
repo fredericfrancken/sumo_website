@@ -1,0 +1,126 @@
+---
+import "uplot/dist/uPlot.min.css";
+import { presets } from "../i18n/grafieken";
+import { withBase } from "../i18n/ui";
+import { fw } from "../i18n/veldwerk";
+
+const { csv, preset, lang = "nl" } = Astro.props as { csv: string; preset: string; lang?: "nl" | "fr" | "en" };
+const t = fw[lang];
+const panels = (presets[preset] ?? []).map((p) => ({
+  title: p.title[lang],
+  unit: p.unit ?? "",
+  kind: p.kind ?? "line",
+  range: p.range ?? null,
+  ticks: p.ticks ?? null,
+  series: p.series.map((s) => ({ key: s.key, label: s.label[lang] })),
+  fallback: p.fallback
+    ? { series: p.fallback.series.map((s) => ({ key: s.key, label: s.label[lang] })), note: p.fallback.note[lang] }
+    : null,
+}));
+const config = {
+  csv: withBase(csv),
+  panels,
+  texts: { loading: t.chartLoading, error: t.chartError, noData: t.chartNoData, hint: t.chartHint },
+};
+---
+<div class="tijdreeks" data-config={JSON.stringify(config)}>
+  <p class="notice">{t.chartHint}</p>
+  <div class="tr-panels" aria-live="polite">{t.chartLoading}</div>
+</div>
+
+<script>
+  import uPlot from "uplot";
+  import { parseCsv, pickSeries } from "./tijdreeks-lib.js";
+
+  const css = (name: string, fallback: string) =>
+    getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+  const fmtTime = (v: number | null) => (v == null ? "–" : new Date(v * 1000).toISOString().replace("T", " ").slice(0, 16) + " UTC");
+  const fmtVal = (v: number | null) => (v == null ? "–" : String(Math.round(v * 1000) / 1000));
+  let counter = 0;
+
+  async function init(el: HTMLElement) {
+    const cfg = JSON.parse(el.dataset.config ?? "{}");
+    const host = el.querySelector(".tr-panels") as HTMLElement;
+    const key = "tr" + counter++;
+    let table: { time: number[]; cols: Record<string, (number | null)[]> };
+    try {
+      const res = await fetch(cfg.csv);
+      if (!res.ok) throw new Error(String(res.status));
+      table = parseCsv(await res.text());
+    } catch {
+      host.textContent = cfg.texts.error;
+      return;
+    }
+
+    let plots: any[] = [];
+    const draw = () => {
+      plots.forEach((p) => p.destroy());
+      plots = [];
+      host.replaceChildren();
+      const muted = css("--muted", "#566566");
+      const line = css("--line", "#d9d6cc");
+      const colors = [css("--sea", "#2f6f6b"), css("--accent", "#b4572b")];
+
+      for (const panel of cfg.panels) {
+        const wrap = document.createElement("div");
+        wrap.className = "tr-panel";
+        const h = document.createElement("h4");
+        h.textContent = panel.unit ? `${panel.title} (${panel.unit})` : panel.title;
+        wrap.append(h);
+        host.append(wrap);
+
+        const pick = pickSeries(panel, table.cols);
+        if (!pick) {
+          const p = document.createElement("p");
+          p.className = "notice";
+          p.textContent = cfg.texts.noData;
+          wrap.append(p);
+          continue;
+        }
+        if (pick.note) {
+          const p = document.createElement("p");
+          p.className = "notice";
+          p.textContent = pick.note;
+          wrap.append(p);
+        }
+        const target = document.createElement("div");
+        wrap.append(target);
+
+        const points = panel.kind === "points";
+        const series: any[] = [{ value: (_u: any, v: number | null) => fmtTime(v) }];
+        pick.series.forEach((s: any, i: number) => {
+          const color = colors[i % colors.length];
+          series.push(
+            points
+              ? { label: s.label, stroke: color, paths: () => null, points: { show: true, size: 4, width: 0, fill: color }, value: (_u: any, v: number | null) => fmtVal(v) }
+              : { label: s.label, stroke: color, width: 1.5, spanGaps: false, points: { show: false }, value: (_u: any, v: number | null) => fmtVal(v) }
+          );
+        });
+        const axis = { stroke: muted, grid: { stroke: line, width: 1 }, ticks: { stroke: line, width: 1 } };
+        const yAxis: any = { ...axis, size: 62 };
+        if (panel.ticks) yAxis.splits = () => panel.ticks;
+
+        const plot = new uPlot(
+          {
+            width: Math.max(host.clientWidth, 280),
+            height: 150,
+            tzDate: (ts: number) => uPlot.tzDate(new Date(ts * 1e3), "Etc/UTC"),
+            cursor: { sync: { key, scales: ["x", null] } },
+            scales: { x: { time: true }, y: panel.range ? { range: panel.range } : {} },
+            axes: [axis, yAxis],
+            series,
+          } as any,
+          [table.time, ...pick.series.map((s: any) => table.cols[s.key])] as any,
+          target
+        );
+        plots.push(plot);
+      }
+    };
+
+    draw();
+    new ResizeObserver(() => plots.forEach((p) => p.setSize({ width: Math.max(host.clientWidth, 280), height: 150 }))).observe(host);
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+  }
+
+  document.querySelectorAll<HTMLElement>(".tijdreeks").forEach(init);
+</script>

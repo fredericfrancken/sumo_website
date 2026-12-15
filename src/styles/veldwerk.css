@@ -9,3 +9,9 @@
 .gallery figcaption{font-size:.85rem;color:var(--muted);padding:.35rem 0}
 .figure-wide{grid-template-columns:repeat(auto-fill,minmax(22rem,1fr))}
 .figure-wide img{aspect-ratio:auto;object-fit:contain}
+.tijdreeks{margin:1.25rem 0}
+.tr-panel{margin:1.25rem 0 0}
+.tr-panel h4{font:600 1rem var(--font-h);margin:0 0 .25rem}
+.tr-panel .notice{margin:.25rem 0 .5rem}
+.tijdreeks .u-legend{font-size:.8rem;text-align:left;color:var(--ink)}
+.tijdreeks .u-legend .u-marker{border-radius:50%}

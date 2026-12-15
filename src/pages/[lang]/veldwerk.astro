@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Basis from "../../layouts/Basis.astro";
 import { langPaths, withBase } from "../../i18n/ui";
 import { fw } from "../../i18n/veldwerk";
+import Tijdreeks from "../../components/Tijdreeks.astro";
 import "../../styles/veldwerk.css";
 
 export function getStaticPaths() {
@@ -82,7 +83,10 @@ const text = (s: any) => s[lang] ?? s.nl;
               ))}
             </div>
           )}
-          {s.data.dataUrl && <p><a href={s.data.dataUrl.startsWith("http") ? s.data.dataUrl : withBase(s.data.dataUrl)} download>{t.download}</a></p>}
+          {s.data.chart && <Tijdreeks csv={s.data.chart.csv} preset={s.data.chart.preset} lang={lang} />}
+          {(s.data.dataUrl ?? s.data.chart?.csv) && (
+            <p><a href={(s.data.dataUrl ?? s.data.chart?.csv)!.startsWith("http") ? (s.data.dataUrl ?? s.data.chart?.csv) : withBase((s.data.dataUrl ?? s.data.chart?.csv)!)} download>{t.download}</a></p>
+          )}
         </article>
       ))}
     </section>
