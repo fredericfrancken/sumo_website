@@ -23,7 +23,7 @@ export const presets: Record<string, Panel[]> = {
       series: [{ key: "Sal", label: { nl: "Saliniteit", fr: "Salinité", en: "Salinity" } }] },
     { title: { nl: "Temperatuur", fr: "Température", en: "Temperature" }, unit: "°C",
       series: [{ key: "Temp", label: { nl: "Temperatuur", fr: "Température", en: "Temperature" } }] },
-    { title: same("SPM"), unit: "",
+    { title: same("SPM"), unit: "mg/l",
       series: [{ key: "SPM1", label: same("SPM1") }, { key: "SPM2", label: same("SPM2") }],
       fallback: {
         series: [{ key: "OBS1c", label: same("OBS1c") }, { key: "OBS2c", label: same("OBS2c") }],
@@ -39,7 +39,7 @@ export const presets: Record<string, Panel[]> = {
       series: [{ key: "Dir_deg", label: { nl: "Richting", fr: "Direction", en: "Direction" } }] },
     { title: { nl: "Turbulente kinetische energie (TKE)", fr: "Énergie cinétique turbulente (TKE)", en: "Turbulent kinetic energy (TKE)" }, unit: "",
       series: [{ key: "TKE", label: same("TKE") }] },
-    { title: { nl: "Tau (τ), gecorrigeerd", fr: "Tau (τ), corrigé", en: "Tau (τ), corrected" }, unit: "", kind: "points",
+    { title: { nl: "Tau (τ), gecorrigeerd", fr: "Tau (τ), corrigé", en: "Tau (τ), corrected" }, unit: "Pa", kind: "points",
       series: [{ key: "Cor_Tau", label: { nl: "Tau gecorrigeerd", fr: "Tau corrigé", en: "Tau corrected" } }] },
   ],
 };
