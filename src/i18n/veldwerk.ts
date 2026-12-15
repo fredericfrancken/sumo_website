@@ -8,6 +8,7 @@ export const fw: Record<Lang, Record<string, string>> = {
     longterm: "Langetermijnmetingen", longtermIntro: "Instrumenten op de zeebodem meten wekenlang of maandenlang. Zo volgen we hoe zand en slib zich in de tijd gedragen.",
     vessel: "Schip", area: "Gebied", period: "Periode", station: "Locatie", instruments: "Instrumenten",
     present: "heden",
+    seriesCount: "meetreeks(en)",
     chartHint: "Sleep over de grafiek om in te zoomen. Dubbelklik om terug te keren. Tijden in UTC.", chartLoading: "Grafiek laden…", chartError: "De gegevens konden niet worden geladen.", chartNoData: "Geen geldige gegevens in dit bestand.", download: "Gegevens downloaden", noPhotos: "Foto’s volgen binnenkort.", empty: "Nog geen gegevens beschikbaar.",
   },
   fr: {
@@ -17,6 +18,7 @@ export const fw: Record<Lang, Record<string, string>> = {
     longterm: "Mesures de longue durée", longtermIntro: "Des instruments posés sur le fond marin mesurent pendant des semaines, voire des mois. Nous suivons ainsi le comportement du sable et de la vase dans le temps.",
     vessel: "Navire", area: "Zone", period: "Période", station: "Emplacement", instruments: "Instruments",
     present: "présent",
+    seriesCount: "série(s)",
     chartHint: "Faites glisser sur le graphique pour zoomer. Double-cliquez pour revenir. Heures en UTC.", chartLoading: "Chargement du graphique…", chartError: "Les données n’ont pas pu être chargées.", chartNoData: "Aucune donnée valide dans ce fichier.", download: "Télécharger les données", noPhotos: "Photos à venir.", empty: "Aucune donnée disponible pour le moment.",
   },
   en: {
@@ -26,6 +28,7 @@ export const fw: Record<Lang, Record<string, string>> = {
     longterm: "Long-term deployments", longtermIntro: "Instruments on the seabed measure for weeks or months. This is how we follow the behaviour of sand and mud over time.",
     vessel: "Vessel", area: "Area", period: "Period", station: "Location", instruments: "Instruments",
     present: "present",
+    seriesCount: "series",
     chartHint: "Drag across the chart to zoom in. Double-click to reset. Times in UTC.", chartLoading: "Loading chart…", chartError: "The data could not be loaded.", chartNoData: "No valid data in this file.", download: "Download data", noPhotos: "Photos coming soon.", empty: "No data available yet.",
   },
 };

@@ -23,6 +23,9 @@ const period = (d: { start: string; end?: string }) => {
   return d.start === d.end ? fmt.format(a) : fmt.formatRange(a, new Date(d.end));
 };
 const text = (s: any) => s[lang] ?? s.nl;
+const years = [...new Set(series.map((s) => s.data.start.slice(0, 4)))].sort().reverse();
+const dataLink = (s: any) => s.data.dataUrl ?? s.data.chart?.csv;
+const href = (u: string) => (u.startsWith("http") ? u : withBase(u));
 ---
 <Basis lang={lang} title={`${t.title} – SUMO`}>
   <main class="wrap page">
@@ -60,35 +63,46 @@ const text = (s: any) => s[lang] ?? s.nl;
       <h2>{t.longterm}</h2>
       <p>{t.longtermIntro}</p>
       {series.length === 0 && <p>{t.empty}</p>}
-      {series.map((s) => (
-        <article class="fieldcard">
-          <h3>{s.data.title}</h3>
-          <dl class="facts">
-            <dt>{t.period}</dt><dd>{period(s.data)}</dd>
-            {s.data.station && <><dt>{t.station}</dt><dd>{s.data.station}</dd></>}
-          </dl>
-          {s.data.instruments && s.data.instruments.length > 0 && (
-            <ul class="chips" aria-label={t.instruments}>
-              {s.data.instruments.map((i) => <li>{i}</li>)}
-            </ul>
-          )}
-          <p>{text(s.data.summary)}</p>
-          {s.data.figures && s.data.figures.length > 0 && (
-            <div class="gallery figure-wide">
-              {s.data.figures.map((f) => (
-                <figure>
-                  <a href={withBase(f.src)}><img src={withBase(f.src)} alt={f.caption ?? ""} loading="lazy" /></a>
-                  {f.caption && <figcaption>{f.caption}</figcaption>}
-                </figure>
-              ))}
-            </div>
-          )}
-          {s.data.chart && <Tijdreeks csv={s.data.chart.csv} preset={s.data.chart.preset} lang={lang} />}
-          {(s.data.dataUrl ?? s.data.chart?.csv) && (
-            <p><a href={(s.data.dataUrl ?? s.data.chart?.csv)!.startsWith("http") ? (s.data.dataUrl ?? s.data.chart?.csv) : withBase((s.data.dataUrl ?? s.data.chart?.csv)!)} download>{t.download}</a></p>
-          )}
-        </article>
-      ))}
+      {years.map((y, i) => {
+        const items = series.filter((s) => s.data.start.startsWith(y));
+        return (
+          <details class="yeargroup" open={i === 0}>
+            <summary><span class="year-label">{y}</span> <span class="count">{items.length} {t.seriesCount}</span></summary>
+            {items.map((s) => (
+              <details class="series">
+                <summary>
+                  <b>{s.data.title}</b>
+                  <span class="series-meta">{period(s.data)}</span>
+                </summary>
+                <div class="series-body">
+                  <dl class="facts">
+                    <dt>{t.period}</dt><dd>{period(s.data)}</dd>
+                    {s.data.station && <><dt>{t.station}</dt><dd>{s.data.station}</dd></>}
+                  </dl>
+                  {s.data.instruments && s.data.instruments.length > 0 && (
+                    <ul class="chips" aria-label={t.instruments}>
+                      {s.data.instruments.map((i) => <li>{i}</li>)}
+                    </ul>
+                  )}
+                  <p>{text(s.data.summary)}</p>
+                  {s.data.figures && s.data.figures.length > 0 && (
+                    <div class="gallery figure-wide">
+                      {s.data.figures.map((f) => (
+                        <figure>
+                          <a href={withBase(f.src)}><img src={withBase(f.src)} alt={f.caption ?? ""} loading="lazy" /></a>
+                          {f.caption && <figcaption>{f.caption}</figcaption>}
+                        </figure>
+                      ))}
+                    </div>
+                  )}
+                  {s.data.chart && <Tijdreeks csv={s.data.chart.csv} preset={s.data.chart.preset} lang={lang} />}
+                  {dataLink(s) && <p><a href={href(dataLink(s))} download>{t.download}</a></p>}
+                </div>
+              </details>
+            ))}
+          </details>
+        );
+      })}
     </section>
   </main>
 </Basis>

@@ -122,5 +122,15 @@ const config = {
     window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
   }
 
-  document.querySelectorAll<HTMLElement>(".tijdreeks").forEach(init);
+  // Start een grafiek pas als ze zichtbaar is (niet binnen een gesloten <details>).
+  const started = new WeakSet<HTMLElement>();
+  const start = () =>
+    document.querySelectorAll<HTMLElement>(".tijdreeks").forEach((el) => {
+      if (!started.has(el) && !el.closest("details:not([open])")) {
+        started.add(el);
+        init(el);
+      }
+    });
+  start();
+  document.addEventListener("toggle", start, true);
 </script>
