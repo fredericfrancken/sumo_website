@@ -37,7 +37,7 @@ export const presets: Record<string, Panel[]> = {
       series: [{ key: "U", label: { nl: "Snelheid", fr: "Vitesse", en: "Speed" } }] },
     { title: { nl: "Stroomrichting", fr: "Direction du courant", en: "Current direction" }, unit: "°", kind: "points", range: [0, 360], ticks: [0, 90, 180, 270, 360],
       series: [{ key: "Dir_deg", label: { nl: "Richting", fr: "Direction", en: "Direction" } }] },
-    { title: { nl: "Turbulente kinetische energie (TKE)", fr: "Énergie cinétique turbulente (TKE)", en: "Turbulent kinetic energy (TKE)" }, unit: "",
+    { title: { nl: "Turbulente kinetische energie (TKE)", fr: "Énergie cinétique turbulente (TKE)", en: "Turbulent kinetic energy (TKE)" }, unit: "Pa",
       series: [{ key: "TKE", label: same("TKE") }] },
     { title: { nl: "Tau (τ), gecorrigeerd", fr: "Tau (τ), corrigé", en: "Tau (τ), corrected" }, unit: "Pa", kind: "points",
       series: [{ key: "Cor_Tau", label: { nl: "Tau gecorrigeerd", fr: "Tau corrigé", en: "Tau corrected" } }] },
