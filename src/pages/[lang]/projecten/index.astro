@@ -19,6 +19,7 @@ const groups = [
   { key: "onderzoek", title: t.research },
   { key: "monitoring", title: t.monitoring },
 ];
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
 const period = (d: any) =>
   d.end ? `${d.start}–${d.end}` : d.status === "lopend" ? `${d.start}–${t.present}` : `${d.start}`;
 ---
@@ -39,6 +40,7 @@ const period = (d: any) =>
                 <h3><a class="cardlink" href={withBase(`/${lang}/projecten/${p.id}/`)}>{p.data.title}</a></h3>
                 <p>{p.data.summary[lang] ?? p.data.summary.nl}</p>
                 {p.data.reports && p.data.reports.length > 0 && <small>{p.data.reports.length} {t.reportCount}</small>}
+                {p.data.url && <p class="proj-site"><a href={p.data.url} rel="noopener">{t.website}: {host(p.data.url)} ↗</a></p>}
               </li>
             ))}
           </ul>

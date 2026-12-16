@@ -26,6 +26,7 @@ const t = pj[lang];
 const { entry, people } = Astro.props;
 const { Content } = await render(entry);
 const d = entry.data;
+const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
 const hasBody = Boolean(entry.body && entry.body.trim());
 const period = d.end ? `${d.start}–${d.end}` : d.status === "lopend" ? `${d.start}–${t.present}` : `${d.start}`;
 ---
@@ -46,7 +47,7 @@ const period = d.end ? `${d.start}–${d.end}` : d.status === "lopend" ? `${d.st
           <dd>{people.map((m, i) => (<>{i > 0 && ", "}<a href={withBase(`/${lang}/team/${m.id}/`)}>{m.data.name}</a></>))}</dd>
         </>
       )}
-      {d.url && <><dt>{t.website}</dt><dd><a href={d.url}>{d.url}</a></dd></>}
+      {d.url && <><dt>{t.website}</dt><dd><a href={d.url} rel="noopener">{host(d.url)} ↗</a></dd></>}
     </dl>
 
     {hasBody && (

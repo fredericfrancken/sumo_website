@@ -11,3 +11,5 @@
 .facts dt{font-weight:600}
 .facts dd{margin:0}
 .lead-text{font-size:1.15rem}
+.proj p.proj-site{margin:.5rem 0 0;font-size:.9rem}
+.proj .proj-site a{position:relative;z-index:1}
