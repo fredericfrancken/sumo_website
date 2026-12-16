@@ -1,5 +1,5 @@
 ---
-name: "Frederic “Fritz” Francken"
+name: "Fritz Francken"
 initials: "FF"
 role: "Oceanographer"
 order: 3
@@ -9,7 +9,7 @@ tag: "website manager"
 orcid: "0009-0004-2256-2407"
 researchgate: "https://www.researchgate.net/profile/Frederic-Francken"
 ---
-Fritz Francken (Bio-ir, 1994, Vrije Universiteit Brussel) is sinds 1995 verbonden aan het Koninklijk Belgisch Instituut voor Natuurwetenschappen.
+Fritz (Frederic) Francken (Bio-ir, 1994, Vrije Universiteit Brussel) is sinds 1995 verbonden aan het Koninklijk Belgisch Instituut voor Natuurwetenschappen.
 
 Als lid van het Team Sedimentologie deed hij onderzoek op de Schelde in het kader van het <b>OMES-project</b>.
 

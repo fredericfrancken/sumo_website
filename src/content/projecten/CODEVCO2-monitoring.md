@@ -1,10 +1,10 @@
 ---
 title: "Environmental monitoring of the Westdiep aquaculture"
-type: "onderzoek"
+type: "monitoring"
 status: "lopend"
 start: 2022
+end: 2031
 funder: "CODEVCO (Colruyt Group)"
-partners: ["Partner A", "Partner B"]
 members: ["louise-delhaye"]
 summary:
   nl: "Codevco, dat deel uitmaakt van de Colruyt Group, ontwikkelt voor de kust van Nieuwpoort een nearshore kwekerij voor schelpdieren met longlines. Het doel is om producten uit de Noordzee op commerciële schaal te verkopen. Het project vindt plaats in Zone C (Westdiep), een zone die volgens het Belgische marien ruimtelijk plan voor 2020–2026 bestemd is voor commerciële en industriële activiteiten."
@@ -22,4 +22,3 @@ reports:
 The Westdiep monitoring project aims at monitoring the impacts of the Westdiep Sea Farm that is being set up in Zone C, off the coast of Nieuwpoort, by the Colruyt Group. This aquaculture is expected to produce mussels, oysters and seaweed in different phases over a period of 30 years. As part of a legal requirement, this monitoring project will ensure that the aquaculture does not have a significant impact on its surrounding environment; more specifically on 1/ the hydrodynamics, 2/ the sedimentology, 3/ the water quality, 4/ the benthos and fish, 5/ the marine mammals and 6/ the seabirds and bats. 
 
 For the second objective (sedimentology) which is managed by SUMO, the monitoring project focuses on two main aspects: 1/ determining the change in composition and concentration of suspended matter and 2/ determining the induced change in seabed morphology and composition. These researches will be carried out at each phase of the project both upstream and downstream of the farm. For the first aspect (i.e. determining the change in composition and concentration of suspended matter), the deployment of a tripod is foreseen on the East side of the farm four times a year (at each season) for about one month. The later will be equipped with an ADP, ADV, LISST, fluorometer and three OBS. In addition, water samples will be taken during the tripod deployment to determine the concentrations of SPM, POC, PON, chlorophyll pigments and TEP. These samples will be taken during a tidal cycle every two hour, at the surface and at the bottom (18 samples) within and on the West and East sides of the aquaculture. For the second aspect (i.e. determining the induced change in seabed morphology and composition), 22 sediment samples will be collected with a box corer once a year. Based on these samples, the particle size distribution, amount of organic matter and amount of shells grit will be determined.
-
