@@ -4,7 +4,7 @@ initials: "FF"
 role: "Oceanographer"
 order: 3
 photo: "/photos/fritz_francken.jpg"
-email: "frederic.francken@naturalsciences.be"
+email: "ffrancken@naturalsciences.be"
 tag: "website manager"
 orcid: "0009-0004-2256-2407"
 researchgate: "https://www.researchgate.net/profile/Frederic-Francken"

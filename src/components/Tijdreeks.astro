@@ -89,6 +89,7 @@ const config = {
           let heat = heatData(table.time, table.cols, panel.heat.prefixes);
           if (heat && (panel.heat.yMin != null || panel.heat.yMax != null)) heat = limitLevels(heat, panel.heat.yMin ?? -Infinity, panel.heat.yMax ?? Infinity);
           if (!heat) { message(wrap, cfg.texts.noData); continue; }
+          if (panel.heat.factor) for (const row of heat.grid) for (let i = 0; i < row.length; i++) row[i] *= panel.heat.factor;
           const diverging = panel.heat.scale === "diverging";
           const log = !!panel.heat.log;
           let [vmin, vmax] = panel.heat.range ?? percentileRange(heat.grid);

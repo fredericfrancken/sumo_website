@@ -102,5 +102,14 @@
   "doi": "10.3389/feart.2023.1154564",
   "pdf": "/pdf/Kinr et al 2023.pdf",
   "members": ["lars-kint", "vera-van-lancker"]
+  },
+  {
+    "id": "LD-baseline-concentrations",
+    "title": "Baseline concentrations, spatial distribution and origin of trace elements in marine surface sediments of the northern Antarctic Peninsula",
+    "year": 2023,
+    "authors": "Delhaye, L.J., Elskens, M., Ricaurte-Volotta, C., Cerpa, L. and Kochzius, M",
+    "journal": "Marine Pollution Bulletin, 187, 114501",
+    "doi": "doi.org/10.1016/j.marpolbul.2022.114501",
+    "members": ["louise-delhaye"]
   }
 ]
