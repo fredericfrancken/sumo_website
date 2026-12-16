@@ -13,6 +13,7 @@ const team = defineCollection({
     photo: z.string().optional(),
     email: z.string().optional(),
     orcid: z.string().optional(),
+    researchgate: z.string().optional(),
   }),
 });
 

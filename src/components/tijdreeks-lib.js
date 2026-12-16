@@ -134,3 +134,10 @@ export function trimTable(table, from, to) {
   for (const k of Object.keys(table.cols)) cols[k] = keep.map((i) => table.cols[k][i]);
   return { time: keep.map((i) => table.time[i]), cols };
 }
+
+/** Houdt alleen de niveaus tussen min en max over (bv. niveaus onder de bodem zijn echo's). */
+export function limitLevels(heat, min = -Infinity, max = Infinity) {
+  const idx = heat.values.map((_, i) => i).filter((i) => heat.values[i] >= min && heat.values[i] <= max);
+  if (idx.length < 2) return null;
+  return { ...heat, values: idx.map((i) => heat.values[i]), grid: idx.map((i) => heat.grid[i]) };
+}

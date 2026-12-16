@@ -7,6 +7,7 @@ photo: "/photos/fritz_francken.jpg"
 email: "frederic.francken@naturalsciences.be"
 tag: "website manager"
 orcid: "0009-0004-2256-2407"
+researchgate: "https://www.researchgate.net/profile/Frederic-Francken"
 ---
 Fritz Francken (Bio-ir, 1994, Vrije Universiteit Brussel) is sinds 1995 verbonden aan het Koninklijk Belgisch Instituut voor Natuurwetenschappen.
 

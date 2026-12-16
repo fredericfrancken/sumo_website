@@ -6,7 +6,7 @@ export type Panel = {
   title: L;
   unit?: string;
   kind?: "line" | "points" | "heatmap";
-  heat?: { prefixes: string[]; scale: "sequential" | "diverging"; log?: boolean; range?: [number, number]; yUnit?: string };
+  heat?: { prefixes: string[]; scale: "sequential" | "diverging"; log?: boolean; range?: [number, number]; yUnit?: string; yMin?: number; yMax?: number };
   range?: [number, number];
   ticks?: number[];
   series?: S[];
@@ -47,13 +47,13 @@ export const presets: Record<string, Panel[]> = {
   // ADP: profielen (East/North/Up/backscatter per niveau) en enkele lijnreeksen.
   adp: [
     { title: { nl: "Stroomsnelheid oost (East)", fr: "Vitesse du courant vers l’est (East)", en: "Eastward current velocity (East)" }, unit: "", kind: "heatmap",
-      heat: { prefixes: ["East"], scale: "diverging", yUnit: "m" } },
+      heat: { prefixes: ["East"], scale: "diverging", yUnit: "m", yMin: 0 } },
     { title: { nl: "Stroomsnelheid noord (North)", fr: "Vitesse du courant vers le nord (North)", en: "Northward current velocity (North)" }, unit: "", kind: "heatmap",
-      heat: { prefixes: ["North"], scale: "diverging", yUnit: "m" } },
+      heat: { prefixes: ["North"], scale: "diverging", yUnit: "m", yMin: 0 } },
     { title: { nl: "Verticale snelheid (Up)", fr: "Vitesse verticale (Up)", en: "Vertical velocity (Up)" }, unit: "", kind: "heatmap",
-      heat: { prefixes: ["Up"], scale: "diverging", yUnit: "m" } },
+      heat: { prefixes: ["Up"], scale: "diverging", yUnit: "m", yMin: 0 } },
     { title: { nl: "Backscatter (gemiddelde van 3 bundels)", fr: "Rétrodiffusion (moyenne des 3 faisceaux)", en: "Backscatter (mean of 3 beams)" }, unit: "dB", kind: "heatmap",
-      heat: { prefixes: ["1BScat", "2BScat", "3BScat"], scale: "sequential", yUnit: "m" } },
+      heat: { prefixes: ["1BScat", "2BScat", "3BScat"], scale: "sequential", yUnit: "m", yMin: 0 } },
     { title: same("SPM"), unit: "mg/L",
       series: [{ key: "SPM1", label: same("SPM1") }, { key: "SPM2", label: same("SPM2") }] },
     { title: { nl: "Temperatuur", fr: "Température", en: "Temperature" }, unit: "°C",

@@ -35,7 +35,7 @@ const config = {
 
 <script>
   import uPlot from "uplot";
-  import { parseCsv, trimTable, pickSeries, heatData, percentileRange, makeLut, buildRgba, edges } from "./tijdreeks-lib.js";
+  import { parseCsv, trimTable, pickSeries, heatData, limitLevels, percentileRange, makeLut, buildRgba, edges } from "./tijdreeks-lib.js";
 
   const css = (name: string, fallback: string) =>
     getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
@@ -86,7 +86,8 @@ const config = {
 
         // ---- heatmap ----
         if (panel.kind === "heatmap") {
-          const heat = heatData(table.time, table.cols, panel.heat.prefixes);
+          let heat = heatData(table.time, table.cols, panel.heat.prefixes);
+          if (heat && (panel.heat.yMin != null || panel.heat.yMax != null)) heat = limitLevels(heat, panel.heat.yMin ?? -Infinity, panel.heat.yMax ?? Infinity);
           if (!heat) { message(wrap, cfg.texts.noData); continue; }
           const diverging = panel.heat.scale === "diverging";
           const log = !!panel.heat.log;
@@ -132,7 +133,7 @@ const config = {
               legend: { show: false },
               tzDate: (ts: number) => uPlot.tzDate(new Date(ts * 1e3), "Etc/UTC"),
               cursor: { points: { show: false }, sync: { key, scales: ["x", null] } },
-              scales: { x: { time: true }, y: { auto: false, distr: log ? 3 : 1, range: [ed[0], ed[ed.length - 1]] } },
+              scales: { x: { time: true }, y: { auto: false, distr: log ? 3 : 1, range: [panel.heat.yMin ?? ed[0], panel.heat.yMax ?? ed[ed.length - 1]] } },
               axes: [axis, yAxis],
               series: [{}, { show: false }],
               hooks: { drawClear: [hookDraw] },

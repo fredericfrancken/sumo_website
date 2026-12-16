@@ -38,6 +38,7 @@ const hasBio = Boolean(entry.body && entry.body.trim());
         <ul class="contact">
           {d.email && <li><a href={`mailto:${d.email}`}>{d.email}</a></li>}
           {d.orcid && <li><a href={`https://orcid.org/${d.orcid}`}>ORCID {d.orcid}</a></li>}
+          {d.researchgate && <li><a href={d.researchgate}>ResearchGate</a></li>}
         </ul>
       </div>
     </div>

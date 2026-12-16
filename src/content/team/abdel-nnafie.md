@@ -5,6 +5,7 @@ tag: "Nieuw in het team"
 order: 14
 email: "annafie@naturalsciences.be"
 photo: "/photos/abdel_nnafie.jpg"
+researchgate: "https://www.researchgate.net/profile/Abdel-Nnafie"
 ---
 Ik studeerde aan de Universiteit Utrecht, waar ik in 2014 promoveerde op de morfodynamiek van grootschalige mariene zandbanken. Sindsdien richt mijn onderzoek zich op uiteenlopende onderwerpen, waaronder de hydrodynamiek en morfodynamiek van kust- en estuariumsystemen, kustlijnverandering, sedimenttransport en vervuiling van de zee door plastic. 
 
