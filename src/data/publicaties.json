@@ -111,5 +111,22 @@
     "journal": "Marine Pollution Bulletin, 187, 114501",
     "doi": "doi.org/10.1016/j.marpolbul.2022.114501",
     "members": ["louise-delhaye"]
+  },
+  {
+    "id": "LD-particle-imaging",
+    "title": "Resolving in situ floc morphology using particle imaging: descriptive metrics, image processing uncertainty and comparability across datasets",
+    "year": 2026,
+    "authors": "Delhaye, L.J., Desmit, X., Fettweis, M., Taymans, C.P., Verney, R. and Belliard, J-P",
+    "journal": "in prep.",
+    "members": ["louise-delhaye", "michael-fettweis", "xavier-desmit", "celine-taymans", "jean-pierre-belliard"]
+  },
+  {
+    "id": "LD-floc",
+    "title": "Suspended particulate matter along the land–ocean continuum",
+    "year": 2026,
+    "authors": "Fettweis M., Belliard J-P., Silori S., Terseleer N., Tran D., Delhaye L., Amadei Martinez L., Brun A., Sabbe K., De Rijcke M., Lee B.J., Riethmüller R., Shen X., Verney R., Ha H.K. and Desmit, X",
+    "journal": "iNature Reviews Earth & Environment, 7, 708-724",
+    "members": ["louise-delhaye", "michael-fettweis", "xavier-desmit", "jean-pierre-belliard", "saumya-silori"],
+    "doi": "10.1038/s43017-026-00815-w"
   }
 ]
