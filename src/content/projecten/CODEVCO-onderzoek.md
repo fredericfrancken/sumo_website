@@ -13,7 +13,7 @@ summary:
 reports:
   - title: "Westdiep aquaculture monitoring: understanding and monitoring the effects of an offshore mussel, oyster and seaweed aquaculture farm on the seabed and suspended sediments composition and dynamics. Activity report 2022. Annual internal project report, RBINS, OD Nature, SUMO group, 97 pp"
     year: 2022
-    pdf: "/pdf/Delhaye 2024 - Codevco_SUMOactivityreport_2022-v5.pdf"
+    pdf: "https://biblio.naturalsciences.be/library-1/rbins-staff-publications-2024-oa/pdfs/Delhaye%202024%20-%20Codevco_SUMOactivityreport_2022-v5.pdf"
   - title: "Monitoring hydrodynamics, water column, suspended and seabed sediments near the Westdiep aquaculture farm, Belgium. Activity report 2023-2024. Annual internal project report, RBINS, OD Nature, SUMO group, 132 pp."
     year: 2024
   - title: "Westdiep aquaculture monitoring. Activity report 2025. Annual internal project report, RBINS, OD Nature, SUMO group, 68 pp."
